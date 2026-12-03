@@ -1,6 +1,8 @@
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
+const helmet = require('helmet');
+const cors = require('cors');
 const db = require('./db/pool');
 const authRoutes = require('./routes/auth.routes');
 const errorHandler = require('./middleware/errorHandler');
@@ -10,6 +12,31 @@ const app = express();
 // Render sits in front of the app as a reverse proxy: trust its X-Forwarded-For header
 // so the rate limiter sees the real client IP instead of the proxy's.
 app.set('trust proxy', 1);
+
+// Security headers. The Content-Security-Policy only allows scripts, styles and fonts
+// from our own site and the Bootstrap CDN, which blocks injected third-party scripts (XSS).
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", 'https://cdn.jsdelivr.net'],
+        styleSrc: ["'self'", 'https://cdn.jsdelivr.net', 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://cdn.jsdelivr.net', 'https://fonts.gstatic.com'],
+        imgSrc: ["'self'", 'data:'],
+        mediaSrc: ["'self'"],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+      },
+    },
+  })
+);
+
+// CORS: the frontend is served by this same app, so only our own origin is allowed.
+// Requests from any other website cannot read our API responses.
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:3000').split(',');
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 app.use(express.json({ limit: '10kb' })); // reject huge request bodies
 app.use(cookieParser());                  // makes req.cookies available (JWT cookie)
