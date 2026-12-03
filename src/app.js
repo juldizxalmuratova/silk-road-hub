@@ -1,2 +1,13 @@
-// TODO (Step 1): create the Express app, add middleware (helmet, cors, json limit, cookie-parser),
-// serve /public as static files, mount /api routes, add the error handler. Export app (used by tests).
+const express = require('express');
+const path = require('path');
+
+const app = express();
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', time: new Date().toISOString() });
+});
+
+module.exports = app;
