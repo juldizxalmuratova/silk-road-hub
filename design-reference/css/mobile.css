@@ -1,0 +1,184 @@
+/* =====================================================================
+   Silkora phone layer (Android and iOS). Loaded after ui.css.
+   Everything is scoped to html.sk-m, which js/mobile.js sets only on
+   phones and narrow windows, so the desktop web design is not affected.
+   html.sk-phone = a real touch phone (any orientation).
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+html.sk-m{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--barh:64px;padding-bottom:0}
+html.sk-m body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+/* a real phone always uses the whole screen, also when turned sideways */
+html.sk-phone body{max-width:none!important;margin:0!important;box-shadow:none!important}
+html.sk-m button,html.sk-m a,html.sk-m select,html.sk-m summary{touch-action:manipulation}
+/* iOS zooms the page into any field smaller than 16px */
+html.sk-m input,html.sk-m select,html.sk-m textarea{font-size:16px}
+
+/* ---------- header: one row ---------- */
+html.sk-m body header{flex-wrap:nowrap!important;gap:8px;min-height:60px;padding:8px max(12px,var(--sr)) 8px max(12px,var(--sl))}
+html.sk-m header .logo{margin-right:auto;min-width:0;flex:none}
+html.sk-m header .mdb{display:none}
+html.sk-m body:not(.signed-out) #hx{display:none}   /* role switch is on the Profile screen */
+html.sk-m body header #lgsel{font-size:16px!important;min-height:40px;max-width:122px!important;text-overflow:ellipsis}
+html.sk-m header .sos{flex:none;min-height:40px;padding:0 14px}
+html.sk-m body.signed-out header{gap:6px}
+html.sk-m body.signed-out #hx{gap:6px;margin-left:0;min-width:0}
+html.sk-m body.signed-out .hbtn{padding:0 12px;min-height:40px}
+
+/* ---------- page and bottom tab bar ---------- */
+html.sk-m body main{padding-left:max(14px,var(--sl));padding-right:max(14px,var(--sr))}
+html.sk-m body:not(.signed-out):not(.biz) main{padding-top:14px;padding-bottom:calc(var(--barh) + var(--sb) + 84px)}
+html.sk-m body.signed-out main{padding-left:0;padding-right:0}
+html.sk-m body #bar{padding:0;z-index:25}
+html.sk-m body #bar>div{max-width:none;gap:0;border-radius:20px 20px 0 0;border-width:1px 0 0;box-shadow:0 -6px 22px #0000001f;padding:5px max(4px,var(--sr)) calc(5px + var(--sb)) max(4px,var(--sl))}
+html.sk-m #bar button{min-width:0;min-height:54px;padding:5px 1px;border-radius:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;line-height:1.2}
+/* give the keyboard the room while someone is typing */
+html.sk-m.sk-typing body #bar,html.sk-m.sk-typing body .fab{display:none}
+
+/* ---------- AI button: small round button that does not hide content ---------- */
+html.sk-m body .fab{width:54px;height:54px;padding:0;border-radius:50%;font-size:0!important;right:max(14px,var(--sr));bottom:calc(var(--barh) + var(--sb) + 14px)}
+html.sk-m body .fab::before{content:"✦";font-size:24px;line-height:54px}
+html.sk-m body[data-view=trip] .fab,html.sk-m body.signed-out .fab{display:none}
+html.sk-m body .toast{bottom:calc(var(--barh) + var(--sb) + 16px);width:max-content;max-width:calc(100% - 28px);text-align:center;border-radius:16px}
+
+/* ---------- AI chat ---------- */
+html.sk-m body .composer{bottom:calc(var(--barh) + var(--sb) + 8px)}
+html.sk-m.sk-typing body .composer{bottom:calc(var(--sb) + 8px)}
+html.sk-m .composer textarea{min-width:0}
+html.sk-m .composer textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.sk-m .msg.me{max-width:92%}
+html.sk-m .bubble{padding:11px 14px}
+html.sk-m .ava{width:28px;height:28px}
+
+/* ---------- banners: leave room for the content under them ---------- */
+html.sk-m body .hero-xl{min-height:min(460px,calc(100svh - 190px));padding:24px 18px}
+html.sk-m body .hero-xl .htx h1{font-size:clamp(26px,8vw,34px)}
+html.sk-m .hero-xl .htx p{font-size:15px}
+html.sk-m .banner-hero{min-height:180px!important;height:auto}
+html.sk-m .hero-cta{gap:10px}
+
+/* ---------- visitor landing page ---------- */
+html.sk-m .l-tx{padding:84px max(18px,var(--sr)) calc(24px + var(--sb)) max(18px,var(--sl))}
+html.sk-m body.signed-out .l-tx h1{font-size:clamp(30px,10vw,46px)}
+html.sk-m .l-tx .hero-cta{margin-top:20px;flex-direction:column;max-width:420px}
+html.sk-m .l-tx .hero-cta .btn{width:100%}
+html.sk-m .l-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px;padding-top:16px}
+html.sk-m .l-facts b{font-size:24px}
+html.sk-m .l-facts span{font-size:11.5px;line-height:1.3;overflow-wrap:anywhere}
+
+/* ---------- lists, chips, buttons ---------- */
+html.sk-m main>.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:2px 14px;scroll-padding:14px}
+html.sk-m main>.chips::-webkit-scrollbar{display:none}
+html.sk-m main>.chips>*{flex:none}
+html.sk-m .grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+html.sk-m .btn,html.sk-m .chip,html.sk-m .seg button,html.sk-m .abtn,html.sk-m .mini{min-height:44px}
+html.sk-m .hero-xl .htx .btn,html.sk-m .card .btn{justify-content:center}
+html.sk-m .card img,html.sk-m main img{max-width:100%}
+html.sk-m .panel{overflow-wrap:anywhere}
+html.sk-m .tbl,html.sk-m .panel:has(>.tgt){overflow-x:auto}
+
+/* ---------- dialogs and sheets ---------- */
+html.sk-m body .mdl{align-items:flex-end;z-index:30}
+html.sk-m body .mdl .sheet{max-width:640px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;overscroll-behavior:contain;padding:18px max(16px,var(--sr)) calc(20px + var(--sb)) max(16px,var(--sl))}
+html.sk-m .sheet label:has(>input[type=checkbox]),html.sk-m .sheet label:has(>input[type=radio]){min-height:40px}
+html.sk-m .sheet input[type=checkbox],html.sk-m .sheet input[type=radio]{width:20px;height:20px}
+html.sk-m dialog{width:calc(100% - 24px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+html.sk-m dialog .row .btn{flex:1 1 100%;justify-content:center;text-align:center}
+html.sk-m .authdlg{padding:0;place-items:end center}
+html.sk-m .authbox{width:100%;max-width:520px;border-radius:26px 26px 0 0;max-height:94vh;max-height:94dvh}
+html.sk-m .auth-main{max-height:94vh;max-height:94dvh;overscroll-behavior:contain;padding:22px max(18px,var(--sr)) calc(24px + var(--sb)) max(18px,var(--sl))}
+html.sk-m .auth-form .btn{width:100%}
+
+/* ---------- seller, agency and admin dashboards ---------- */
+html.sk-m body.biz main{padding-top:12px;padding-bottom:calc(32px + var(--sb))}
+html.sk-m .dash,html.sk-m .adm{grid-template-columns:minmax(0,1fr);gap:14px}
+html.sk-m .dnav,html.sk-m .anav{position:static;max-height:none;padding:12px}
+/* every menu item visible: a grid instead of a row that runs off the screen */
+html.sk-m .dnav nav,html.sk-m .anav nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}
+html.sk-m .dnav nav button,html.sk-m .anav nav button{position:relative;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:58px;padding:7px 3px;font-size:11.5px;line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+html.sk-m .anav nav button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--gold)}
+html.sk-m .anav em{position:absolute;top:3px;right:6px;margin:0}
+html.sk-m .agroup{display:none}
+html.sk-m .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.sk-m .kpis>:last-child:nth-child(odd){grid-column:1/-1}
+html.sk-m .kpi{padding:13px 14px;min-height:92px}
+html.sk-m .dcard{padding:15px 14px}
+html.sk-m .atable{padding-left:0;padding-right:0}
+
+/* ---------- visitor header on ordinary phone widths ---------- */
+@media(max-width:430px){
+ html.sk-m body.signed-out header{padding-left:10px;padding-right:10px}
+ html.sk-m body.signed-out header .logo svg{width:28px;height:28px}
+ html.sk-m body.signed-out header #lgsel{max-width:92px!important;padding-left:4px!important;padding-right:0!important}
+ html.sk-m body.signed-out #hx{gap:5px}
+ html.sk-m body.signed-out .hbtn{padding:0 9px;font-size:13px}
+ html.sk-m body.signed-out header .sos{padding:0 10px}
+}
+
+/* ---------- very small phones (iPhone SE, small Androids) ---------- */
+@media(max-width:374px){
+ html.sk-m body header #lgsel{max-width:88px!important;padding-left:2px!important;padding-right:0!important}
+ html.sk-m body.signed-out header{padding-left:8px;padding-right:8px;gap:4px}
+ html.sk-m body.signed-out header .logo{display:none}
+ html.sk-m body.signed-out #hx{gap:4px;margin-right:auto}
+ html.sk-m body.signed-out .hbtn{padding:0 8px;font-size:12.5px}
+ html.sk-m body.signed-out header .sos{padding:0 10px}
+ html.sk-m .l-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+ html.sk-m .quick{gap:8px}
+ html.sk-m #bar button{font-size:10px}
+}
+
+/* ---------- phone held sideways ---------- */
+@media(orientation:landscape) and (max-height:520px){
+ html.sk-m{--barh:50px}
+ html.sk-m body header{min-height:50px;padding-top:4px;padding-bottom:4px}
+ html.sk-m #bar button{flex-direction:row;justify-content:center;gap:6px;min-height:40px}
+ html.sk-m body .hero-xl{min-height:calc(100svh - 80px)}
+ html.sk-m .l-hero{min-height:100svh}
+ html.sk-m .l-tx{padding-top:70px}
+ html.sk-m .l-tx .hero-cta{flex-direction:row;max-width:none}
+ html.sk-m .l-tx .hero-cta .btn{width:auto}
+ html.sk-m .banner-hero{min-height:140px!important}
+ html.sk-m .grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+}
+
+/* touch screens: no lift-on-hover that stays stuck after a tap; show press feedback */
+@media(hover:none){
+ html.sk-m .btn:hover,html.sk-m .chip:hover,html.sk-m .sos:hover,html.sk-m .hbtn:hover,html.sk-m .abtn:hover,html.sk-m .todo:hover{transform:none}
+ html.sk-m .btn:active,html.sk-m .chip:active,html.sk-m .sos:active,html.sk-m .hbtn:active,html.sk-m .abtn:active,html.sk-m .fab:active,html.sk-m #bar button:active{transform:scale(.96)}
+}
+
+/* long translations (for example Uzbek, Russian) may need a second header row */
+html.sk-m body.signed-out header{flex-wrap:wrap!important}
+html.sk-m body.signed-out #hx{flex:0 0 auto;margin-left:auto}
+
+/* ---------- touch tablets (iPad, Android tablets): web layout, finger sized ---------- */
+html.sk-tab body header{flex-wrap:wrap;row-gap:6px}
+html.sk-tab body header nav{order:5;flex:1 0 100%;scrollbar-width:none}
+html.sk-tab header .logo{margin-right:auto}
+html.sk-tab header .mdb{display:none}
+html.sk-tab input,html.sk-tab select,html.sk-tab textarea,html.sk-tab body header #lgsel{font-size:16px!important}
+html.sk-tab body header #lgsel{min-height:40px;max-width:150px!important}
+html.sk-tab .seg button,html.sk-tab .abtn,html.sk-tab .mini,html.sk-tab nav button{min-height:44px}
+
+/* smallest phones: keep SOS on the first row and menu words whole */
+@media(max-width:374px){
+ html.sk-m body.signed-out header #lgsel{max-width:64px!important}
+ html.sk-m body.signed-out .hbtn{padding:0 7px;font-size:12px}
+ html.sk-m body.signed-out header .sos{padding:0 9px;margin-left:0}
+ html.sk-m .dnav nav,html.sk-m .anav nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* tablets and narrow windows: show every dashboard menu item */
+html.sk-tab .dnav nav,html.sk-tab .anav nav{flex-wrap:wrap;overflow:visible}
+
+/* ---------- video row: swipe through clips, one and a half in view ---------- */
+html.sk-m .reels{gap:12px;scrollbar-width:none;scroll-padding-left:2px}
+html.sk-m .reels::-webkit-scrollbar{display:none}
+html.sk-m .reel{flex-basis:min(58vw,220px);aspect-ratio:3/4}
+html.sk-m .reel:hover{transform:none}
+
+/* ---------- pop-ups: main action always reachable ---------- */
+html.sk-m body .mdl .sheet>.row:last-child{position:sticky;bottom:calc(-20px - var(--sb));z-index:6;flex-wrap:nowrap;gap:10px;margin:12px -16px calc(-20px - var(--sb));padding:12px 16px calc(14px + var(--sb));background:var(--card);border-top:1px solid var(--ln)}
+html.sk-m body .mdl .sheet>.row:last-child>.btn{flex:1 1 0;min-width:0;justify-content:center;text-align:center}
+html.sk-m body .mdl .sheet>.row:last-child>.btn:first-child{flex-grow:2}
+@media(orientation:landscape) and (max-height:520px){html.sk-m .player video{height:56dvh}html.sk-m .reel{flex-basis:170px}}

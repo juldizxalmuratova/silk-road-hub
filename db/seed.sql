@@ -1,0 +1,2 @@
+-- TODO (Step 2): demo categories, users (one per role), tours and homestays.
+-- Ideas and texts can come from design-reference/02_demo_data.sql. Use image paths under /img and /media.

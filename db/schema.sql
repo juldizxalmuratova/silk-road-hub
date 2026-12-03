@@ -1,0 +1,12 @@
+-- Silk Road Hub schema (Step 2). Write the CREATE TABLE statements yourself.
+-- Planned tables:
+--   users(id, full_name, email UNIQUE, password_hash, role CHECK traveller|agency|host|admin, created_at)
+--   categories(id, name UNIQUE)
+--   tours(id, agency_id FK users, category_id FK categories, title, city, days, price_usd, description, image_url, video_url, created_at)
+--   bookings(id, traveller_id FK users, tour_id FK tours, travel_date, guests, total_usd, status, created_at)
+--   homestays(id, host_id FK users, title, city, room_type, price_per_night, max_guests, description, image_url, created_at)
+--   stay_requests(id, traveller_id FK users, homestay_id FK homestays, check_in, nights, guests, total_usd, status, created_at)
+--   payments(id, booking_id FK NULL, stay_request_id FK NULL, amount_usd, card_last4, status, transaction_ref, created_at)
+--       CHECK exactly one of booking_id / stay_request_id is set
+--   reviews(id, traveller_id FK users, tour_id FK tours, rating 1-5, comment, created_at, UNIQUE(traveller_id, tour_id))
+-- Remember: ON DELETE rules, CHECK constraints, NOT NULL, indexes on foreign keys.

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Silkora</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Silkora: tours, local hosts, cultural experiences and handmade goods from Uzbekistan and Central Asia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l9 13-9 13-9-13z' fill='%231F6B4B'/%3E%3Cpath d='M16 10l4 6-4 6-4-6z' fill='%23F2B66D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#F1F8F2;--card:#fff;--tx:#252525;--mut:#5a6a60;--bur:#2F7D5B;--gold:#F2B66D;--grn:#1F6B4B;--ln:#d6e7da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13201a;--card:#1e2d25;--tx:#f1ebe0;--mut:#b5ab9b;--bur:#7fd1a5;--ln:#33463b}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:.2em 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px 'Playfair Display',serif;color:var(--bur)}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav button{background:none;border:0;padding:10px 14px;border-radius:99px;font:500 15px Inter;color:var(--tx);cursor:pointer;white-space:nowrap}
+nav button[aria-current=page]{background:var(--bur);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--bur);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:600 15px Inter;cursor:pointer;min-height:44px}
+.btn.alt{background:transparent;color:var(--bur);border:2px solid var(--bur)}.btn.g{background:var(--grn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sos{background:#c0262d;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.hero{border-radius:24px;padding:40px 28px;color:#fff;background:linear-gradient(135deg,#782F3D,#34483D 70%),var(--bur);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,46px)}.hero p{max-width:540px;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{height:170px;text-shadow:0 1px 6px #0009;display:flex;align-items:flex-end;padding:12px;color:#fff;font:700 22px 'Playfair Display',serif}
+.card .b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);margin:2px 4px 2px 0}
+.mut{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;cursor:pointer;font:500 14px Inter}
+.chip[aria-pressed=true]{background:var(--grn);color:#fff;border-color:var(--grn)}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font:inherit}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+.err{color:#c0262d;font-size:13px;min-height:18px}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.cam{position:relative;background:#111;border-radius:16px;aspect-ratio:4/3;overflow:hidden}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.banner{padding:10px 14px;border-radius:12px;font-weight:600;font-size:14px;margin:8px 0}
+.demo{background:#fff3cd;color:#5c4400;border:1px solid #e6c34d}.nomodel{background:#fde2e2;color:#7a1414}
+.result{font:600 clamp(26px,5vw,40px) 'Playfair Display',serif;min-height:60px;padding:12px;border-radius:14px;background:var(--bg);word-break:break-word}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+dialog{border:0;border-radius:20px;padding:22px;max-width:480px;width:92%;background:var(--card);color:var(--tx)}
+dialog::backdrop{background:#0008}
+.day{border-left:4px solid var(--gold);padding:4px 14px;margin:12px 0}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--grn);color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:20}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#252525;border:0;border-radius:99px;padding:14px 18px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px #0004;z-index:6}
+.card .img{position:relative}.card .img[style*="--ill"]::after{content:"Illustration, not a photo";position:absolute;top:8px;right:8px;font:600 11px Inter,sans-serif;background:#fffd;color:#252525;padding:2px 8px;border-radius:99px;text-shadow:none}a.btn{display:inline-flex;align-items:center;text-decoration:none}.gal{display:flex;gap:12px;overflow-x:auto;margin:16px 0}.tile{flex:0 0 170px;position:relative;border-radius:18px;overflow:hidden;height:210px}.tile img{width:100%;height:100%;object-fit:cover}.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(transparent,#000b)}
+header nav{display:none}
+main{padding-bottom:120px}
+.fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:40}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none;display:flex;justify-content:center}
+#bar>div{pointer-events:auto;display:flex;gap:2px;width:100%;max-width:560px;background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:6px;box-shadow:0 8px 28px #0003}
+#bar button{flex:1;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:20px;font:500 11px Inter,sans-serif;cursor:pointer;min-height:56px}
+#bar button[aria-current=page]{background:var(--bur);color:var(--card);font-weight:600}
+.mdl{position:fixed;inset:0;background:#0009;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.mdl .sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px;max-height:92vh;overflow:auto}
+.star{font-size:36px;cursor:pointer;color:var(--ln);background:none;border:0}.star.on{color:var(--gold)}
+.tile video{width:100%;height:100%;object-fit:cover}input[type=checkbox]{width:auto}
+html{background:#dfeae3}
+@media(prefers-color-scheme:dark){html{background:#0b1510}}
+body[data-mode=mobile]{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px var(--ln),0 20px 60px #0004}
+body[data-mode=mobile] header nav{display:none}
+body[data-mode=mobile] #bar>div,body[data-mode=mobile] .mdl .sheet{max-width:430px}
+body[data-mode=mobile] .fab{right:max(16px,calc(50% - 215px + 16px))}
+body[data-mode=mobile] .two{grid-template-columns:1fr}
+body[data-mode=mobile] .hero h1{font-size:28px}
+body[data-mode=web] #bar{display:none!important}
+body[data-mode=web] header nav{display:flex}
+body[data-mode=web] main{padding-bottom:60px}
+body[data-mode=web] .fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+body[data-mode=web] .toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+body[data-mode=web] .mdl{align-items:center}body[data-mode=web] .mdl .sheet{border-radius:22px;max-width:640px}
+#hx{display:flex;gap:8px;align-items:center;margin-left:auto}
+.mdb{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--ln);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+.mdb[aria-pressed=true]{background:var(--bur);color:var(--card);border-color:var(--bur)}
+.seg{display:inline-flex;border:1.5px solid var(--ln);border-radius:99px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px;font:600 13px Inter,sans-serif;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bur);color:var(--card)}
+.heroanim{background:#0f3a28;min-height:300px;isolation:isolate;display:flex;align-items:flex-end}
+.heroanim .hbg,.heroanim .yt,.heroanim .hvid,.heroanim .hov{position:absolute;inset:0}
+.heroanim .hbg{background-size:cover;background-position:center;z-index:0}
+.heroanim .yt{z-index:1;opacity:0;transition:opacity 1.2s;overflow:hidden;pointer-events:none}
+.heroanim.vid-on .yt{opacity:1}
+.heroanim .hvid{z-index:1;width:100%;height:100%;object-fit:cover}
+.heroanim .yt iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0}
+.heroanim .hov{z-index:2;background:linear-gradient(90deg,#0f3a28d0,#0f3a2880 55%,#0f3a2822)}
+.heroanim .htx{position:relative;z-index:3}
+@media(prefers-reduced-motion:reduce){.heroanim .yt,.heroanim .hvid{display:none}}
+.tgl{width:64px;height:64px;flex:none;border-radius:14px;background:#fff;border:1px solid var(--ln);display:grid;place-items:center;overflow:hidden}.tgl img{max-width:56px;max-height:56px;object-fit:contain}
+.tgt{width:100%;border-collapse:collapse}.tgt th,.tgt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln)}.tgt th{color:var(--mut);font-size:13px}
+.card .img{background-position:center}
+</style>
+<link href="css/ui.css" rel="stylesheet">
+<link href="css/mobile.css" rel="stylesheet">
+<link rel="manifest" href="img/app/manifest.json">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+<meta name="theme-color" content="#0F3B2A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Silkora">
+</head><body>
+<header>
+<div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z" fill="none" stroke="#2F7D5B" stroke-width="2"/><path d="M6 27c6-8 14 2 20-6" fill="none" stroke="#F2B66D" stroke-width="2" stroke-linecap="round"/><path d="M16 7l3 4-3 4-3-4z" fill="#1F6B4B"/></svg>Silkora</div>
+<nav id="nav" aria-label="Main"></nav>
+<button class="sos" onclick="sosD.showModal()" aria-label="Emergency SOS">SOS</button>
+</header>
+<main id="main"></main>
+<button class="fab" onclick="go('trip');setTimeout(()=>q('#prompt').focus(),50)">✦ AI Assistant</button>
+<dialog id="sosD"><h2>Silkora SOS</h2>
+<p class="mut">Silkora cannot dispatch emergency services. Call them directly. Numbers below should be verified locally before travel.</p>
+<div class="row"><a class="btn" href="tel:112">Call 112 (general)</a><a class="btn alt" href="tel:103">103 (ambulance)</a><a class="btn alt" href="tel:102">102 (police)</a></div>
+<div class="row"><button class="btn" onclick="skMap('hospital')">🏥 Nearby hospitals map</button></div>
+<div class="row"><button class="btn g" onclick="shareLoc()">Share my location</button><button class="btn alt" onclick="sosD.close();go('sign')">Open Sign Assist</button></div>
+<p class="mut" id="locOut">The map shows hospitals, pharmacies and police near you. Your location is used only when you open the map or share it.</p>
+<button class="btn alt" onclick="sosD.close()">Close</button></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const q=s=>document.querySelector(s),$=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const toast=m=>{const t=q('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const IMG={zip:"img/old-zip.jpg",plov:"img/old-plov.jpg",rahl:"img/old-rahl.jpg",doppi:"img/old-doppi.jpg",carpet:"img/old-carpet.jpg",wood:"img/old-wood.jpg",hike:"img/old-hike.jpg",chim:"img/old-chim.jpg",shah:"img/old-shah.jpg",nukus:"img/old-nukus.jpg",tash:"img/old-tash.jpg",khiva:"img/old-khiva.jpg",vase:"img/old-vase.jpg", reg:"img/old-reg.jpg", buk:"img/old-buk.jpg", sum:"img/old-sum.jpg", block:"img/old-block.jpg", non:"img/old-non.jpg", plates:"img/old-plates.jpg", ikat:"img/old-ikat.jpg"};
+const G=['#2F7D5B,#9BD3B0','#E59A5F,#F6D6A8','#5FB38F,#F2B66D','#E8837A,#F6D6A8'];
+const grad=i=>`background:linear-gradient(180deg,#0000 35%,#0008),linear-gradient(135deg,${G[i%4]})`;
+const ART={khiva:['#E59A5F','#F6D6A8','dome'],tash:['#2F7D5B','#9BD3B0','tower'],nukus:['#E8837A','#F6D6A8','arch'],shah:['#5FB38F','#F2B66D','gate'],chim:['#2F7D5B','#BFE3F2','mount'],hike:['#2F7D5B','#BFE3F2','mount'],carpet:['#B5473A','#F2B66D','rug'],kilim:['#E59A5F','#2F7D5B','rug'],doppi:['#1F6B4B','#F6D6A8','cap'],rahl:['#B07A4A','#F6D6A8','stand']};
+const SH={dome:'<rect x="20" y="110" width="160" height="40"/><path d="M60 110a40 40 0 0 1 80 0z"/><rect x="98" y="50" width="4" height="20"/><rect x="25" y="55" width="14" height="55"/><rect x="161" y="55" width="14" height="55"/>',tower:'<path d="M96 150L100 55L104 150z"/><ellipse cx="100" cy="62" rx="18" ry="6"/><rect x="99" y="20" width="2" height="36"/><rect x="20" y="125" width="50" height="25"/><rect x="130" y="115" width="50" height="35"/>',arch:'<path d="M45 150V85a55 55 0 0 1 110 0v65z"/><path d="M75 150V95a25 25 0 0 1 50 0v55z" fill="#0003"/>',gate:'<rect x="30" y="60" width="36" height="90"/><rect x="134" y="60" width="36" height="90"/><path d="M66 150V105a34 34 0 0 1 68 0v45z"/><path d="M30 60a18 18 0 0 1 36 0zM134 60a18 18 0 0 1 36 0z"/>',mount:'<circle cx="150" cy="35" r="16"/><path d="M0 150L65 45L115 120L145 80L200 150z"/>',rug:'<rect x="25" y="22" width="150" height="106" rx="4" opacity=".45"/><path d="M100 36L148 75L100 114L52 75z"/><path d="M100 56L128 75L100 94L72 75z" fill="#0003"/>',cap:'<path d="M45 108Q100 15 155 108z"/><rect x="45" y="108" width="110" height="16" rx="4"/>',stand:'<path d="M55 130L135 40l10 8L65 138zM145 130L65 40l-10 8 80 90z"/><rect x="50" y="128" width="100" height="10"/>'};
+const art=k=>{const [a,b,t]=ART[k];return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="150" fill="url(#g)"/><g fill="#fffd">${SH[t]}</g></svg>`)};
+const ph=(k,i)=>(k=k==='kilim'?'carpet':k)&&IMG[k]?`background:linear-gradient(180deg,#0000 40%,#000a),url(${IMG[k]}) center/cover`:0?`background:linear-gradient(180deg,#0000 40%,#0008),url(${art(k)}) center/cover;--ill:1`:grad(i);
+let EVENTS=store.get('ev2',[
+{t:'Sumalak Night',c:'Community',d:'Mar 20, 18:00',l:'Tashkent',p:'$8',cap:30,j:['Anna'],a:'Outdoor, flat ground (organizer-reported)',im:'sum'},
+{t:'Tandoor Non Baking Workshop',c:'Cooking',d:'Apr 4, 11:00',l:'Samarkand',p:'$20',cap:12,j:[],a:'No info',im:'non'},
+{t:'Chimgan Day Hike',c:'Hiking',d:'Apr 12, 08:00',l:'Chimgan',p:'$15',cap:15,j:['Tom','Lea'],a:'Not wheelchair accessible',im:'hike'},
+{t:'Ceramic Painting in Rishtan',c:'Workshop',d:'Apr 18, 10:00',l:'Fergana',p:'$25',cap:10,j:[],a:'No info',im:'vase'},
+{t:'Wood-Block Printing Class',c:'Workshop',d:'Apr 25, 14:00',l:'Bukhara',p:'$22',cap:8,j:[],a:'No info',im:'block'},
+{t:'Evening at the Kalon Minaret',c:'Photography',d:'May 2, 19:30',l:'Bukhara',p:'$10',cap:15,j:[],a:'Cobblestone paving, uneven',im:'buk'},
+{t:'Plov Making Class',c:'Cooking',d:'May 9, 11:00',l:'Tashkent',p:'$28',cap:12,j:[],a:'No info',im:'plov'},
+{t:'Zipline and Extreme Sports Day',c:'Extreme sports',d:'May 16, 09:00',l:'Chimgan',p:'$35',cap:10,j:[],a:'Not wheelchair accessible',im:'zip'}]);
+const MARKET=[
+['Hand-painted Rishtan plate','$18','Traditional ganch-glaze pattern','Rishtan Ceramics Studio','Rishtan, Fergana region','Ceramics','plates'],
+['Ceramic plate set (6)','$65','Mixed national patterns','Chorsu Bazaar Ceramics Row','Tashkent','Ceramics','plates'],
+['Cobalt and gold hand-painted vase','$55','Floral motif, studio-made','Clay and Gold Atelier','Samarkand','Ceramics','vase'],
+['Ikat silk fabric (per metre)','$14','Hand-dyed warp pattern','Margilan Silk Atelier','Margilan, Fergana region','Textiles','ikat'],
+['Ikat scarf','$38','Silk-cotton blend','Trading Domes Silk Shop','Bukhara','Textiles','ikat'],
+['Block-printed tablecloth','$45','Carved wood-block, natural dyes','Old City Block-Print Studio','Bukhara','Textiles','block'],
+['Suzani wall hanging','$85','Embroidered, red floral','Bukhara Suzani House','Bukhara','Textiles','block'],
+['Handwoven silk carpet','$320','Hand-knotted, 1.2 x 0.8 m','Khiva Carpet Workshop','Itchan Kala, Khiva','Carpets','carpet'],
+['Wool kilim rug','$140','Natural-dye wool','Shahrisabz Weavers Cooperative','Shahrisabz','Carpets','kilim'],
+['Ikat chapan robe','$120','Traditional coat, lined','Feruza Tailors','Tashkent','Clothing','ikat'],
+['Doppi (skullcap)','$12','Hand-stitched','Chorsu Bazaar Stalls','Tashkent','Clothing','doppi'],
+['Carved wooden rahl','$30','Folding book stand','Khiva Woodcarvers Lane','Khiva','Crafts','rahl'],
+['Hand-carved wood panel','$75','Chisel-carved ornament','Khiva Woodcarvers Lane','Khiva','Crafts','wood']];
+const state={view:'explore',filter:new Set(),search:'',user:store.get('user',null),trip:null};
+const VIEWS={explore:'Explore',trip:'My Trip',market:'Market',profile:'Profile',sign:'Sign Assist'};
+function go(v){state.view=v;render();scrollTo(0,0)}
+function render(){const n=q('#nav');n.innerHTML='';for(const k in VIEWS){const b=$('button','',VIEWS[k]);if(k==='sign')b.innerHTML='🤟 Sign Assist';b.onclick=()=>go(k);if(k===state.view)b.setAttribute('aria-current','page');n.append(b)}
+if(state.view!=='sign')stopCam();const m=q('#main');m.innerHTML='';({explore,trip,market,profile,sign})[state.view](m)}
+const f=(m,c,h)=>{m.append(c);return c};
+
+function explore(m){}
+const ORDER=['Tashkent','Samarkand','Bukhara','Khiva','Fergana','Nukus','Shahrisabz','Chimgan'];
+function plan(text,seed){
+const days=Math.min(14,+(text.match(/(\d+)\s*(day|week)/i)?.[1]||5)*(/week/i.test(text)?7:1))||5;
+const bud=+(text.match(/\$\s?(\d+)/)?.[1]||0),low=text.toLowerCase();
+const wheel=/wheelchair|mobility/.test(low);
+let ds=[...ORDER].filter(d=>!(wheel&&d==='Chimgan'));
+const pri=['history','hiking','food','craft'].map(k=>low.includes(k));if(pri[1])ds.unshift('Chimgan');
+const n=Math.max(1,Math.min(ds.length,Math.ceil(days/2)));
+ds=ds.slice(seed%2,n+(seed%2)).filter(Boolean);if(!ds.length)ds=['Tashkent'];
+const per=Math.round(bud?bud/days:55);let items=[];
+for(let i=0;i<days;i++){const d=ds[Math.floor(i*ds.length/days)];
+const info=DEST.find(x=>x[0]===d);
+const food=['plov at a local oshxona','samsa and tea','shashlik dinner','non bread bakery visit'][(i+seed)%4];
+items.push({day:i+1,d,act:i===0?`Arrive in ${d}; old-town orientation walk`:`Explore ${d}: ${info[2].split('.')[0]}`,cost:Math.round(per*(0.8+((i+seed)%3)*0.2)),food,tr:i&&ds[Math.floor((i-1)*ds.length/days)]!==d?'Intercity: train or shared taxi (verify schedule)':'Local walking / taxi',acc:wheel?'Accessibility info for this stop is unverified. Confirm directly with venues.':'Accessibility: unverified'})}
+return {days,bud,items,wheel}}
+function trip(m){
+m.append($('h1','','My Trip'));
+m.append($('div','panel',`<label for="prompt">Describe your trip in plain language</label><textarea id="prompt" rows="3">I want to visit Uzbekistan for 7 days in April. My budget is $500. I enjoy history, traditional food, photography, and meeting local people.</textarea>
+<div class="banner demo">This planner uses a built-in rule-based generator with sample data. No LLM, live weather, prices or availability are connected. Costs are rough estimates.</div>
+<div class="row"><button class="btn" id="gen">Generate itinerary</button><button class="btn alt" id="regen">Regenerate</button></div>`));
+const out=$('div');m.append(out);let seed=0;
+const gen=()=>{const t=q('#prompt').value.trim();if(t.length<10){toast('Please describe your trip a little more');return}
+const p=plan(t,seed);state.trip=p;store.set('trip',p);show(p)};
+function show(p){const total=p.items.reduce((a,x)=>a+x.cost,0);out.innerHTML='';
+out.append($('div','panel',`<h2>${p.days}-day itinerary</h2><p>Estimated total: <b>$${total}</b> ${p.bud?`of $${p.bud} budget — <b style="color:${total>p.bud?'#c0262d':'#1F6B4B'}">${total>p.bud?'over':'within'} budget</b>`:''} <span class="mut">(sample estimate)</span></p><p class="mut">Weather: not connected (add a weather API key).</p>`));
+p.items.forEach((x,i)=>{const d=$('div','day',`<b>Day ${x.day} · ${x.d}</b><br>${x.act}<br><span class="mut">🍽 ${x.food} · 🚆 ${x.tr}<br>♿ ${x.acc}</span><br><span class="tag">~$${x.cost}</span> <button class="chip">Remove</button>`);
+d.querySelector('button').onclick=()=>{p.items.splice(i,1);show(p)};out.append(d)})}
+q('#gen').onclick=()=>{seed=0;gen()};q('#regen').onclick=()=>{seed++;gen()};
+const old=store.get('trip',null);if(old)show(old);
+const sv=store.get('saved',[]);if(sv.length)m.append($('div','panel','<b>Saved destinations:</b> '+sv.join(', ')))}
+
+let mcat='All';
+function market(m){
+m.append($('h1','','Market'),$('p','mut','Sample listings: store names, locations and prices are illustrative, not live. Checkout is not connected.'));
+const cb=$('div','chips');['All','Ceramics','Textiles','Carpets','Clothing','Crafts'].forEach(c=>{const b=$('button','chip');b.textContent=c;b.setAttribute('aria-pressed',mcat===c);b.onclick=()=>{mcat=c;render()};cb.append(b)});m.append(cb);
+const g=$('div','grid');
+MARKET.filter(x=>mcat==='All'||x[5]===mcat).forEach((x,i)=>{
+const c=$('div','card',`<div class="img" style="${ph(x[6],i)}">${x[0]}</div><div class="b"><b>${x[1]}</b><span class="tag">${x[5]}</span><span>🏪 ${x[3]}</span><span class="mut">📍 ${x[4]}</span><span class="mut">${x[2]}</span><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]+' '+x[4])}">View on map</a><button class="btn alt">♡ Wishlist</button></div></div>`);
+c.querySelector('button').onclick=()=>toast('Wishlisted');g.append(c)});m.append(g)}
+
+function profile(m){}
+/* ---- Sign Assist ---- */
+const VOCAB=['Hello','Thank you','Help','Hospital','Doctor','Hotel','Water','Food','Where?','Toilet','Taxi','Bus','Train','Stop','Yes','No','I am deaf','I am lost'];
+let stream=null,SIGN_LANG='Uzbek Sign Language (model unavailable)';
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function sign(m){
+const hist=store.get('hist',[]),phr=store.get('phr',[]);let confirmed=false;
+m.append($('h1','','Silkora Sign Assist'),$('p','','Communicate without barriers.'));
+m.append($('div','panel',`<label for="sl">Sign language</label><select id="sl"><option>Uzbek Sign Language (Uzbek Imo-ishora Tili)</option><option>Russian Sign Language</option><option>International Sign (not a universal standard)</option></select>
+<div class="banner nomodel" id="mstat">No trained recognition model is loaded for any language. Real sign-to-text is not active. Vocabulary and signs must be validated by fluent signers before any model ships.</div>`));
+const L=$('div','two');m.append(L);
+L.append($('div','panel',`<div class="cam"><video id="v" autoplay playsinline muted aria-label="Camera preview"></video><svg viewBox="0 0 100 75" aria-hidden="true"><ellipse cx="50" cy="30" rx="12" ry="15" fill="none" stroke="#D19B62" stroke-width=".6" stroke-dasharray="2 2"/><ellipse cx="22" cy="52" rx="10" ry="12" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="2 2"/><ellipse cx="78" cy="52" rx="10" ry="12" fill="none" stroke="#fff" stroke-width=".6" stroke-dasharray="2 2"/></svg></div>
+<p id="cs" role="status" class="mut">Camera off. Guide: keep face and both hands inside the outlines, in good light.</p>
+<div class="row"><button class="btn" id="on">Start camera</button><button class="btn alt" id="off" disabled>Stop camera</button></div>
+<p class="mut">MediaPipe landmark extraction is not wired in this hosted page (it needs model files from hosts this page can’t load). The architecture hook is <code>recognize(frames)</code>.</p>`));
+L.append($('div','panel',`<h3>Recognition result</h3><div class="banner demo" id="dm" style="display:none"></div><div class="result" id="rs" aria-live="polite">—</div><p class="mut" id="cf">Confidence: n/a</p>
+<label for="ed">Edit or type a message (text fallback)</label><input id="ed" placeholder="Type to communicate">
+<div class="row"><button class="btn g" id="demo">Run demo sample</button><button class="btn" id="ok">Confirm message</button></div>
+<div class="row"><button class="btn alt" id="sp" disabled>Speak</button><button class="btn alt" id="cp" disabled>Copy</button><button class="btn alt" id="sh" disabled>Share</button><button class="btn alt" id="sv">Save phrase</button><button class="btn alt" id="cl">Clear</button></div>
+<p class="mut">Speak, Copy and Share unlock after you confirm the text. Uncertain output is never sent automatically.</p>`));
+const v=q('#v'),cs=q('#cs'),rs=q('#rs'),ed=q('#ed');
+function setMsg(t,demo,conf){rs.textContent=t||'—';ed.value=t;confirmed=false;['sp','cp','sh'].forEach(i=>q('#'+i).disabled=true);
+const d=q('#dm');d.style.display=demo?'block':'none';d.textContent='DEMO MODE: simulated output, not a real AI translation.';q('#cf').textContent=demo?'Confidence: simulated, not meaningful':'Confidence: n/a'}
+q('#on').onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia){cs.textContent='Camera API unavailable in this browser. Use the text box instead.';return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});v.srcObject=stream;cs.textContent='Camera on. No model loaded, so nothing is being recognized.';q('#on').disabled=true;q('#off').disabled=false}
+catch(e){cs.textContent=e.name==='NotAllowedError'?'Camera permission denied. Allow it in your browser settings, or type your message instead.':e.name==='NotFoundError'?'No camera found. Use the text box instead.':'Could not start camera: '+e.name}};
+q('#off').onclick=()=>{stopCam();v.srcObject=null;cs.textContent='Camera off.';q('#on').disabled=false;q('#off').disabled=true};
+q('#demo').onclick=()=>setMsg(VOCAB[Math.floor(Math.random()*VOCAB.length)],true);
+ed.oninput=()=>{rs.textContent=ed.value||'—';confirmed=false;['sp','cp','sh'].forEach(i=>q('#'+i).disabled=true)};
+q('#ok').onclick=()=>{if(!ed.value.trim())return toast('Nothing to confirm');confirmed=true;['sp','cp','sh'].forEach(i=>q('#'+i).disabled=false);const h=store.get('hist',[]);h.unshift(ed.value.trim());store.set('hist',h.slice(0,20));drawH();toast('Confirmed')};
+q('#sp').onclick=()=>{if(!('speechSynthesis'in window))return toast('Speech not supported');speechSynthesis.speak(new SpeechSynthesisUtterance(ed.value))};
+q('#cp').onclick=()=>navigator.clipboard?.writeText(ed.value).then(()=>toast('Copied'),()=>toast('Copy blocked by browser'));
+q('#sh').onclick=()=>navigator.share?navigator.share({text:ed.value}).catch(()=>{}):toast('Share not supported; use Copy');
+q('#cl').onclick=()=>setMsg('',false);
+q('#sv').onclick=()=>{const t=ed.value.trim();if(!t)return;const p=store.get('phr',[]);if(!p.includes(t))p.push(t);store.set('phr',p);drawH();toast('Phrase saved')};
+q('#sl').onchange=e=>SIGN_LANG=e.target.value;
+const H=$('div','panel');m.append(H);
+function drawH(){const h=store.get('hist',[]),p=store.get('phr',[]);H.innerHTML='<h3>Saved phrases</h3>';
+const r=$('div','chips');p.forEach(t=>{const c=$('button','chip');c.textContent=t;c.onclick=()=>{setMsg(t,false);};r.append(c)});H.append(r);if(!p.length)H.append($('p','mut','None yet.'));
+H.append($('h3','','Conversation history'));const ul=$('ul');h.forEach(t=>{const li=$('li');li.textContent=t;ul.append(li)});H.append(ul);if(!h.length)H.append($('p','mut','No confirmed messages yet.'))}
+drawH()}
+function shareLoc(){if(!navigator.geolocation)return toast('Location not available');navigator.geolocation.getCurrentPosition(p=>{const u=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;q('#locOut').textContent='Location link: '+u;navigator.share?navigator.share({text:'My location: '+u}).catch(()=>{}):navigator.clipboard?.writeText(u)},()=>toast('Location permission denied'))}
+
+/* ===== Silkora v2: tours, events, payments, panels, bottom nav ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'$'+(+n).toFixed(2).replace(/\.00$/,'');
+const SN={wi:'Winter',sp:'Spring',su:'Summer',au:'Autumn'},DOM=['Uzbekistan','Tajikistan','Kyrgyzstan','Kazakhstan','Turkmenistan'];
+const WH='fill="#fff"';
+const SHP={dome:`<circle cx="320" cy="55" r="24" ${WH} opacity=".8"/><path d="M110 240V150Q200 40 290 150V240Z" ${WH} opacity=".85"/><rect x="70" y="100" width="14" height="140" ${WH} opacity=".7"/><rect x="316" y="110" width="14" height="130" ${WH} opacity=".7"/>`,
+sea:`<circle cx="200" cy="90" r="38" ${WH} opacity=".85"/><path d="M0 170Q50 150 100 170T200 170T300 170T400 170V240H0Z" ${WH} opacity=".35"/><path d="M0 205Q50 185 100 205T200 205T300 205T400 205V240H0Z" ${WH} opacity=".55"/>`,
+mount:`<circle cx="320" cy="55" r="22" ${WH} opacity=".8"/><path d="M0 240L110 80L200 190L290 100L400 240Z" ${WH} opacity=".55"/>`,
+desert:`<circle cx="110" cy="80" r="34" ${WH} opacity=".85"/><path d="M0 190Q100 130 200 190T400 170V240H0Z" ${WH} opacity=".4"/><path d="M0 225Q120 170 240 225T400 210V240H0Z" ${WH} opacity=".6"/>`,
+city:[30,90,150,215,280,335].map((x,i)=>`<rect x="${x}" y="${90+i%3*30}" width="45" height="${150-i%3*30}" ${WH} opacity=".${5+i%3}"/>`).join(''),
+craft:[0,1,2,3,4].map(i=>`<path d="M${40+i*80} 120l36-50 36 50-36 50z" ${WH} opacity=".${4+i%4}"/>`).join(''),
+yurt:`<path d="M80 215Q80 120 200 100Q320 120 320 215Z" ${WH} opacity=".85"/><rect x="182" y="160" width="36" height="55" fill="#0004"/>`,
+food:`<path d="M90 130H310Q300 220 200 220T90 130Z" ${WH} opacity=".88"/><circle cx="150" cy="115" r="12" ${WH} opacity=".6"/><circle cx="200" cy="105" r="14" ${WH} opacity=".6"/><circle cx="250" cy="115" r="12" ${WH} opacity=".6"/>`,
+flower:[0,60,120,180,240,300].map(a=>`<ellipse cx="200" cy="70" rx="22" ry="44" transform="rotate(${a} 200 120)" ${WH} opacity=".7"/>`).join('')+'<circle cx="200" cy="120" r="16" fill="#F2B66D"/>',
+vase:`<path d="M170 60h60v30q50 30 40 100q-10 40-70 40t-70-40q-10-70 40-100z" ${WH} opacity=".85"/>`};
+const PAL=[['#2F7D5B','#F2D49B'],['#E59A5F','#F6D6A8'],['#274c77','#8ecae6'],['#7a2f5a','#f0a35e'],['#1F6B4B','#ffd166'],['#B5473A','#F2B66D']];
+const scene=(t,n)=>{const[a,b]=PAL[n%6];return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#g)"/>${SHP[t]||SHP.dome}</svg>`)};
+const bgOf=it=>{const u=it.up||(it.im&&IMG[it.im]);return `background:linear-gradient(180deg,#0000 40%,#000a),url(${u||scene(it.a||'dome',it.n||0)}) center/cover${u?'':';--ill:1'}`};
+const AG=Object.assign({'Madina Central Asia':['+998 71 200 00 01','@madina_tour'],'Nora Tour':['+998 71 200 00 02','@noratour'],'Turchi.uz':['+998 71 200 00 03','@turchi_uz'],'Zaamin Tour':['+998 71 200 00 04','@zaamintour'],'TourEast Travel':['+998 66 200 00 05','@toureast'],'TravelBliss':['+998 66 200 00 06','@travelbliss'],'Ganisher Travel':['+998 61 200 00 07','@ganisher'],'Jahongir Travel':['+998 66 200 00 08','@jahongir'],'StanAdventure':['+998 71 200 00 09','@stanadv'],'Advantour':['+998 71 200 00 11','@advantour']},store.get('ag',{}));
+const TR=[['Istanbul & Cappadocia','Turkey','Madina Central Asia',7,720,'sp au','mod','b','dome'],['Dubai City & Desert Safari','UAE','Nora Tour',5,890,'wi au','warm','b','city'],['Maldives Island Escape','Maldives','Turchi.uz',7,1650,'wi sp','warm','f','sea'],['Cairo & Red Sea','Egypt','Zaamin Tour',8,680,'wi au','warm','b','desert'],['Tbilisi & the Caucasus','Georgia','Nora Tour',6,540,'sp su au','mod','b','mount'],['Bali Island Retreat','Indonesia','Madina Central Asia',9,1200,'sp su','warm','f','sea'],['Tokyo & Kyoto','Japan','Turchi.uz',10,2400,'sp au','mod','a','city'],['Samarkand Classic','Uzbekistan','TourEast Travel',3,210,'sp au','mod','b','dome','reg'],['Bukhara & Khiva','Uzbekistan','TravelBliss',4,260,'sp au','mod','b','dome','buk'],['Aral Sea & Moynaq','Uzbekistan','Ganisher Travel',3,190,'sp su','warm','a','desert','nukus'],['Tajikistan: Seven Lakes','Tajikistan','Jahongir Travel',5,420,'su','cold','b','mount'],['Chimgan & Charvak Trek','Uzbekistan','StanAdventure',2,95,'su wi','cold','b','mount','chim'],['Vietnam: Hanoi & Ha Long Bay','Vietnam','Madina Central Asia',8,980,'wi sp','warm','b','sea'],['Bangkok & Phuket','Thailand','Madina Central Asia',8,1050,'wi','warm','f','sea'],['Sri Lanka: Tea & Beaches','Sri Lanka','Madina Central Asia',8,1150,'wi sp','warm','b','mount'],['Beijing & Shanghai','China','Turchi.uz',7,1100,'sp au','mod','b','city'],['Seoul & Jeju Island','South Korea','Turchi.uz',7,1900,'sp au','mod','a','city'],['Baku: Land of Fire','Azerbaijan','Nora Tour',5,590,'sp au','mod','b','city'],['Bahamas Islands','Bahamas','Turchi.uz',8,2600,'wi','warm','f','sea'],['Paris & Rome','Europe','Zaamin Tour',9,2200,'sp su','mod','b','city'],['Issyk-Kul Lake','Kyrgyzstan','Advantour',5,380,'su','cold','f','mount'],['Almaty & Charyn Canyon','Kazakhstan','Advantour',5,450,'sp su','mod','b','mount'],['Darvaza Gas Crater','Turkmenistan','Advantour',4,520,'sp au','warm','a','desert'],['Fergana Valley Crafts','Uzbekistan','TourEast Travel',4,230,'sp au','mod','b','craft','plates'],['Karakalpakstan Fortresses','Uzbekistan','Ganisher Travel',4,240,'sp au','mod','a','desert','nukus'],['Aydarkul Yurt Camp','Uzbekistan','Jahongir Travel',2,110,'su sp','warm','f','yurt'],['Great Silk Road: 4 Cities','Uzbekistan','Advantour',8,640,'sp au','mod','b','dome','khiva'],['Zaamin & Turkestan Mountains','Uzbekistan','StanAdventure',3,140,'su wi','cold','b','mount','hike'],['Dubai & Abu Dhabi','UAE','Zaamin Tour',6,950,'wi au','warm','f','city'],['Bali: Ubud Culture','Indonesia','Nora Tour',7,1080,'sp su','warm','a','craft']].map((x,i)=>({id:'t'+i,k:'tour',t:x[0],c:x[1],who:x[2],d:x[3],p:x[4],se:x[5],cl:x[6],fa:x[7],a:x[8],im:x[9],n:i}));
+const EAG=['TourEast Travel','TravelBliss','Ganisher Travel','Jahongir Travel','StanAdventure'];
+const EVS=[['From Dough to Non: Traditional Bread-Making','food',28,3,'Food','non'],['Plov Masterclass with a Local Oshpaz','food',35,4,'Food','plov'],['Dress Like an Uzbek: National Costume Experience','craft',30,2,'Craft','ikat'],['Stories in Every Stitch: Suzani Workshop','craft',40,3,'Craft','block'],['Become a Potter for a Day','vase',32,3,'Craft','vase'],['One Evening, A Thousand Melodies: Traditional Music','dome',25,2,'Culture'],['The Art of Uzbek Tea Ceremony','food',15,1.5,'Food','plates'],['A Day in a Mahalla','dome',20,5,'Culture','tash'],['Vineyard Life: Grape Harvest Experience','flower',45,5,'Adventure'],['The Flavours of the Silk Road: Bazaar Food Tour','food',30,3,'Food','doppi'],['Flowers Festival','flower',12,4,'Festival'],['Horseback Journey Through the Countryside','mount',55,4,'Adventure','hike'],['The Silk Road Behind the Silk: Silk-Making','craft',33,3,'Craft','ikat'],['Somsa Under the Stars','food',27,3,'Food'],['Dance Like a Local: Lazgi Experience','craft',22,2,'Culture'],['A Night in a Traditional Yurt','yurt',60,14,'Adventure'],['Nowruz: The Celebration of New Beginnings','flower',18,4,'Festival','sum'],['Carving History into Wood: Woodcarving Workshop','vase',38,3,'Craft','wood'],['A Taste of Village Life: Dairy-Making','food',26,3,'Food'],['Across the Desert: Camel Caravan Experience','desert',65,5,'Adventure']].map((x,i)=>({id:'e'+i,k:'event',t:x[0],a:x[1],p:x[2],h:x[3],cat:x[4],im:x[5],who:EAG[i%5],n:i+2}));
+const PRODS=MARKET.map((x,i)=>({id:'p'+i,k:'product',t:x[0],p:parseFloat(x[1].slice(1)),desc:x[2],shop:x[3],loc:x[4],cat:x[5],im:x[6],a:'craft',who:x[3],n:i}));
+let ULIST=store.get('ul',[]),BK=store.get('bk',[]),ROOM=store.get('room',[]),STO=[],CO=null,RT=null,PU='',TF={se:'',pr:'',fa:'',cl:'',co:'',kd:'',dm:'',q:''},EC='',MC='All',PF='tour';
+const allT=()=>[...ULIST.filter(x=>x.k==='tour'),...TR],allE=()=>[...ULIST.filter(x=>x.k==='event'),...EVS],allP=()=>[...ULIST.filter(x=>x.k==='product'),...PRODS];
+const findIt=id=>[...allT(),...allE(),...allP()].find(x=>x.id===id);
+const persist=()=>{store.set('ul',ULIST);store.set('ag',AG)};
+const tier=T=>{const s=[...T].sort((a,b)=>a.p-b.p),n=s.length,m={};s.forEach((x,i)=>m[x.id]=i<n/3?'cheap':i<2*n/3?'mid':'high');return m};
+const I={e:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',t:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',v:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',m:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',p:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',u:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+
+/* ---- bottom navigation + routing ---- */
+function bar(){let b=q('#bar');if(!b){b=document.createElement('div');b.id='bar';document.body.append(b)}
+ if(!state.user){b.style.display='none';return}b.style.display='';
+ const r=state.user.role,T=[['explore','Explore',I.e],['tours','Tours',I.t],['events','Events',I.v],['market','Market',I.m]];
+ if(r==='Seller'||r==='Tour agency'||r==='Admin')T.push(['panel',r==='Admin'?'Admin':r==='Seller'?'Shop':'Agency',I.p]);T.push(['profile','Profile',I.u]);
+ b.innerHTML='<div role="navigation" aria-label="Main">'+T.map(t=>`<button ${state.view===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="23" height="23" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join('')+'</div>';
+ b.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>go(T[i][0]))}
+render=function(){q('#nav').innerHTML='';if(!state.user)state.view='profile';if(state.view!=='sign')stopCam();
+ const m=q('#main');m.innerHTML='';({explore,tours,events,market,profile,panel,trip,sign})[state.view](m);bar()};
+const _ex=explore;explore=function(m){const l=$('div','chips');[['trip','✦ My Trip planner'],['sign','🤟 Sign Assist']].forEach(([v,t])=>{const b=$('button','chip',t);b.onclick=()=>go(v);l.append(b)});m.append(l);_ex(m)};
+const _pf=profile;profile=function(m){if(!state.user)m.append($('div','banner demo','Registration is required: create an account to use Silkora.'));_pf(m);if(state.user){m.lastElementChild.remove();myStuff(m)}};
+
+/* ---- modal, detail ---- */
+function mdl(h){let d=q('#mdl');if(h==null){d&&d.remove();return}if(!d){d=document.createElement('div');d.id='mdl';d.className='mdl';d.onclick=e=>{if(e.target===d&&!(CO&&CO.step==='proc'))mdl()};document.body.append(d)}d.innerHTML='<div class="sheet">'+h+'</div>'}
+function detail(id){const it=findIt(id);if(!it)return;let b='';
+ if(it.k==='tour'){const dom=DOM.includes(it.c),inc=it.inc?it.inc.split(',').map(x=>x.trim()).filter(Boolean):[dom?'Ground transport':'Return flights','Hotel ('+(it.p>900?5:4)+'★)','Breakfast','Transfers','English/Russian-speaking guide'];
+  b=`<p>${it.d}-day trip to ${it.c}, offered by <b>${it.who}</b>. The agency confirms current availability after booking.</p><b>Included</b><ul>${inc.map(x=>`<li>✅ ${x}</li>`).join('')}</ul><b>Not included</b><ul><li>❌ Personal expenses</li><li>❌ ${dom?'Lunch and dinner':'Visa and insurance'}</li></ul><div>${it.se.split(' ').map(s=>`<span class="tag">${SN[s]}</span>`).join('')}<span class="tag">${{warm:'Warm',cold:'Cold',mod:'Moderate'}[it.cl]}</span><span class="tag">${{b:'Families welcome',f:'Family-friendly',a:'Adults only'}[it.fa]}</span></div>`}
+ else if(it.k==='event')b=`<p>${it.h}-hour local experience organised by <b>${it.who}</b>. Category: ${it.cat}.</p><ul><li>✅ Local host or master</li><li>✅ All materials</li><li>✅ Tea and a light snack</li><li>❌ Transport to the meeting point</li></ul>`;
+ else b=`<p>${it.desc||'Handmade by a local artisan.'}</p><p class="mut">🏪 ${it.shop} · 📍 ${it.loc||'Uzbekistan'}</p>`;
+ mdl(`<div style="${bgOf(it)};height:170px;border-radius:14px;margin-bottom:10px"></div><h2>${it.t}</h2><p><b>${money(it.p)}</b> ${it.k==='product'?'each':'per person'}</p>${b}<div class="row"><button class="btn" onclick="checkout('${it.id}')">${it.k==='product'?'Buy now':'Book now'}</button><button class="btn alt" onclick="mdl()">Close</button></div>`)}
+const cardEl=(it,extra)=>{const c=$('div','card',`<div class="img" style="${bgOf(it)}">${it.t}</div><div class="b">${extra}</div>`);c.style.cursor='pointer';c.onclick=()=>detail(it.id);return c};
+
+/* ---- tours ---- */
+function tours(m){m.append($('h1','','Tour Packages'),$('p','mut','Packages from partner agencies. Filter, compare and book.'));
+ const T=allT(),tr=tier(T),cs=[...new Set(T.map(t=>t.c))].sort(),box=$('div','panel'),out=$('div');m.append(box,out);
+ const ch=(k,v,l)=>`<button class="chip" data-k="${k}" data-v="${v}">${l}</button>`;
+ box.innerHTML=`<input id="tq" type="search" placeholder="Search country or tour" value="${esc(TF.q)}"><label for="tco">Country</label><select id="tco"><option value="">All countries</option>${cs.map(c=>`<option ${TF.co===c?'selected':''}>${c}</option>`).join('')}</select>
+<label>Best season</label><div class="chips">${['wi','sp','su','au'].map(s=>ch('se',s,SN[s])).join('')}</div>
+<label>Price</label><div class="chips">${ch('pr','cheap','Cheapest')}${ch('pr','mid','Medium')}${ch('pr','high','Most expensive')}</div>
+<label>Climate and company</label><div class="chips">${ch('cl','warm','Warm')}${ch('cl','cold','Cold')}${ch('fa','f','With family')}${ch('fa','a','Without family')}</div>
+<label>Destination and length</label><div class="chips">${ch('kd','loc','Uzbekistan & region')}${ch('kd','abr','Abroad')}${ch('dm','s','Short (≤4 days)')}${ch('dm','l','Long (7+ days)')}<button class="chip" id="tcl">Clear all</button></div>`;
+ const draw=()=>{box.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',TF[b.dataset.k]===b.dataset.v));const f=TF,s=f.q.toLowerCase();
+  const L=T.filter(t=>(!f.se||t.se.includes(f.se))&&(!f.pr||tr[t.id]===f.pr)&&(!f.fa||(f.fa==='f'?t.fa!=='a':t.fa!=='f'))&&(!f.cl||t.cl===f.cl)&&(!f.co||t.c===f.co)&&(!f.kd||(f.kd==='loc')===DOM.includes(t.c))&&(!f.dm||(f.dm==='s'?t.d<=4:t.d>=7))&&(!s||(t.t+t.c).toLowerCase().includes(s)));
+  out.innerHTML=`<p class="mut">${L.length} of ${T.length} packages</p>`;const g=$('div','grid');
+  L.forEach(t=>g.append(cardEl(t,`<span class="mut">${t.c} · ${t.d} days · ${t.who}</span><b>${money(t.p)} <span class="mut">per person</span></b><div>${t.se.split(' ').map(s=>`<span class="tag">${SN[s]}</span>`).join('')}</div>`)));out.append(g);if(!L.length)out.append($('p','mut','No packages match. Try removing a filter.'))};
+ box.onclick=e=>{const b=e.target.closest('[data-k]');if(b){TF[b.dataset.k]=TF[b.dataset.k]===b.dataset.v?'':b.dataset.v;draw()}if(e.target.id==='tcl'){TF={se:'',pr:'',fa:'',cl:'',co:'',kd:'',dm:'',q:''};q('#tq').value='';q('#tco').value='';draw()}};
+ q('#tq').oninput=e=>{TF.q=e.target.value;draw()};q('#tco').onchange=e=>{TF.co=e.target.value;draw()};draw()}
+
+/* ---- events ---- */
+function events(m){m.append($('h1','','Local Events'),$('p','mut','Short experiences of a few hours, organised by local agencies.'));
+ const E=allE(),cb=$('div','chips');['','Food','Craft','Culture','Festival','Adventure'].forEach(c=>{const b=$('button','chip',c||'All');b.setAttribute('aria-pressed',EC===c);b.onclick=()=>{EC=c;render()};cb.append(b)});m.append(cb);
+ if(!EC){const seen=new Set(BK.filter(b=>b.cat).map(b=>b.cat)),done=new Set(BK.map(b=>b.t));let r=E.filter(e=>seen.has(e.cat)&&!done.has(e.t));const why=r.length?'Recommended from your past bookings.':'Popular with travellers.';
+  ['e1','e19','e15','e9','e0'].map(findIt).forEach(e=>{if(e&&!r.includes(e)&&!done.has(e.t))r.push(e)});
+  m.append($('h2','','Recommended for you'),$('p','mut',why));const row=$('div','gal');r.slice(0,5).forEach(e=>{const t=$('div','tile',`<div style="${bgOf(e)};width:100%;height:100%"></div><span>${e.t}<br>${money(e.p)}</span>`);t.style.cursor='pointer';t.onclick=()=>detail(e.id);row.append(t)});m.append(row,$('h2','','All events'))}
+ const g=$('div','grid');E.filter(e=>!EC||e.cat===EC).forEach(e=>g.append(cardEl(e,`<span class="tag">${e.cat}</span><span class="mut">${e.h} h · ${e.who}</span><b>${money(e.p)} <span class="mut">per person</span></b>`)));m.append(g)}
+
+/* ---- market ---- */
+market=function(m){m.append($('h1','','Market'),$('p','mut','Handmade goods from local artisans.'));
+ const P=allP(),cb=$('div','chips');['All',...new Set(P.map(p=>p.cat||'Other'))].forEach(c=>{const b=$('button','chip',c);b.setAttribute('aria-pressed',MC===c);b.onclick=()=>{MC=c;render()};cb.append(b)});m.append(cb);
+ const g=$('div','grid');P.filter(p=>MC==='All'||(p.cat||'Other')===MC).forEach(p=>{const c=cardEl(p,`<b>${money(p.p)}</b><span>🏪 ${p.shop}</span><span class="mut">📍 ${p.loc||'Uzbekistan'}</span><div class="row"><button class="btn">Buy</button><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.shop+' '+(p.loc||''))}">Map</a></div>`);
+  c.querySelector('button').onclick=e=>{e.stopPropagation();checkout(p.id)};c.querySelector('a').onclick=e=>e.stopPropagation();g.append(c)});m.append(g)};
+
+/* ---- simulated payment ---- */
+const lu=n=>{let s=0,d=0;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d%2){x*=2;if(x>9)x-=9}s+=x;d++}return n.length>=13&&s%10===0};
+const canFee=()=>!!state.user&&state.user.role!=='Traveller';
+function checkout(id){CO={it:findIt(id),q:1,step:'card',msg:'',tries:0};coDraw()}
+function coDraw(){const c=CO,it=c.it,tot=it.p*c.q,fee=tot*.1,ag=AG[it.who]||['See seller on the map','—'];let b;
+ if(c.step==='card')b=`<div class="row" style="justify-content:space-between"><h2>Payment</h2><span class="tag">TEST MODE</span></div><p>${it.t}</p><div class="row" style="justify-content:space-between;align-items:center"><span>${it.k==='product'?'Quantity':'Guests'}</span><span><button class="chip" onclick="CO.q=Math.max(1,CO.q-1);coDraw()">−</button> <b>${c.q}</b> <button class="chip" onclick="CO.q=Math.min(8,CO.q+1);coDraw()">+</button></span></div><div class="panel mut">Total: <b>${money(tot)}</b>${canFee()?`<br>Platform fee (10%): ${money(fee)}<br>Paid to ${it.who} (90%): ${money(tot-fee)}`:''}</div>
+<label for="cn">Card number</label><input id="cn" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" oninput="this.value=this.value.replace(/\\D/g,'').replace(/(.{4})/g,'$1 ').trim()"><div class="two" style="gap:10px"><div><label for="ce">Expiry (MM/YY)</label><input id="ce" maxlength="5" placeholder="12/29"></div><div><label for="cv">CVV</label><input id="cv" type="password" inputmode="numeric" maxlength="3"></div></div>
+<p class="err">${c.msg}</p><button class="btn" onclick="payGo()">Pay ${money(tot)}</button>`;
+ else if(c.step==='otp')b=`<h2>Enter the SMS code</h2><p class="mut">Test code: 123456. Three wrong codes cancel the payment.</p><input id="ot" inputmode="numeric" maxlength="6" placeholder="••••••" style="font-size:24px;text-align:center"><p class="err">${c.msg}</p><button class="btn" onclick="otpGo()">Confirm</button>`;
+ else if(c.step==='proc')b='<h2>Processing payment…</h2><p class="mut">Please keep this window open.</p>';
+ else if(c.step==='err')b=`<h2>Payment failed</h2><p class="err">${c.msg}</p><button class="btn" onclick="CO.step='card';CO.msg='';coDraw()">Try again</button>`;
+ else b=`<h2 style="color:var(--grn)">✓ Payment successful</h2><p class="mut">Order ${c.bid} · ${money(tot)}</p><div class="panel"><b>${it.who}</b><br>📞 ${ag[0]}<br>✈️ Telegram: ${ag[1]}</div><p><b>${it.k==='product'?'The seller will prepare your order.':'We will contact you within 1 hour.'}</b></p><button class="btn" onclick="mdl();CO=null;go('profile')">View my bookings</button>`;
+ mdl(b)}
+function payGo(){const c=CO,n=q('#cn').value.replace(/\s/g,''),e=q('#ce').value,cv=q('#cv').value,x=e.match(/^(\d\d)\/(\d\d)$/);
+ if(!lu(n)){c.msg='Card number is invalid.';coDraw();return}
+ if(!x||+x[1]<1||+x[1]>12||new Date(2000+ +x[2],+x[1],0)<new Date()){c.msg='Card expiry is invalid or in the past.';coDraw();return}
+ if(cv.length!==3){c.msg='CVV must have 3 digits.';coDraw();return}
+ c.last4=n.slice(-4);c.step='proc';coDraw();
+ setTimeout(()=>{if(n==='4000000000000002'){c.step='err';c.msg='Card declined. Try another card.'}else if(n==='4000000000009995'){c.step='err';c.msg='Insufficient funds on this card.'}else c.step='otp';c.msg=c.step==='otp'?'':c.msg;coDraw()},1000)}
+function otpGo(){const c=CO;if(q('#ot').value==='123456'){c.step='proc';coDraw();setTimeout(()=>{const tot=c.it.p*c.q;c.bid='SK-'+Math.floor(10000+Math.random()*89999);BK.unshift({by:state.user&&state.user.email,ts:Date.now(),id:c.bid,t:c.it.t,k:c.it.k,cat:c.it.cat||'',who:c.it.who,tot,fee:tot*.1,pay:tot*.9,card:c.last4,d:new Date().toLocaleDateString(),done:false,rating:0});store.set('bk',BK);c.step='ok';coDraw()},900)}
+ else{c.tries++;if(c.tries>=3){c.step='err';c.msg='Wrong code entered 3 times. Payment cancelled.'}else c.msg='Wrong code. Attempts left: '+(3-c.tries);coDraw()}}
+function rate(i){RT={i,v:0};rtDraw()}
+function rtDraw(){mdl(`<div style="text-align:center"><h2>How was your experience?</h2><p class="mut">${BK[RT.i].t}</p><div>${[1,2,3,4,5].map(n=>`<button class="star ${n<=RT.v?'on':''}" aria-label="${n} stars" onclick="RT.v=${n};rtDraw()">★</button>`).join('')}</div><textarea id="rc" rows="3" placeholder="Your impressions (optional)"></textarea><div class="row"><button class="btn" onclick="rtSave()">Submit rating</button><button class="btn alt" onclick="mdl();render()">Later</button></div></div>`)}
+function rtSave(){if(!RT.v)return toast('Choose 1 to 5 stars');BK[RT.i].rating=RT.v;BK[RT.i].comment=q('#rc').value;store.set('bk',BK);mdl();toast('Thank you for rating');render()}
+
+/* ---- profile extras: bookings, stories, photo room ---- */
+function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,720/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)}
+function addMedia(f,w){if(!f)return;const vid=f.type.startsWith('video');const put=src=>{if(w==='story')STO.push({by:state.user.email,src,v:vid,exp:Date.now()+864e5});else{ROOM.unshift({by:state.user.email,src,v:vid,d:Date.now()});store.set('room',ROOM.filter(x=>!x.v))}render()};vid?put(URL.createObjectURL(f)):shrink(f,put)}
+const mineOnly=x=>!x.by||x.by===(state.user||{}).email;
+function myStuff(m){m.append($('h2','','My bookings'));if(!BK.some(mineOnly))m.append($('p','mut','No bookings yet. Book a tour or event and it will appear here.'));
+ BK.forEach((b,i)=>{if(!mineOnly(b))return;const c=$('div','panel',`<b>${b.t}</b><br><span class="mut">${b.id} · ${b.d} · ${money(b.tot)} · card ****${b.card}</span><br>${b.rating?`<span class="tag">Your rating: ${'★'.repeat(b.rating)}</span>`:b.done?'<button class="chip">Rate</button>':'<button class="chip">Demo: mark as finished</button>'}`);const bt=c.querySelector('button');if(bt)bt.onclick=()=>{b.done=true;store.set('bk',BK);rate(i)};m.append(c)});
+ STO=STO.filter(s=>s.exp>Date.now());m.append($('h2','','Stories <span class="mut">(disappear after 24 hours)</span>'));
+ const sr=$('div','gal'),ad=$('label','tile','<span style="display:grid;place-items:center;height:100%;font-size:40px;color:var(--bur);border:2px dashed var(--ln);border-radius:18px">+</span><input type="file" accept="image/*,video/*" hidden>');ad.querySelector('input').onchange=e=>addMedia(e.target.files[0],'story');sr.append(ad);
+ STO.filter(mineOnly).forEach(s=>sr.append($('div','tile',s.v?`<video src="${s.src}" controls muted></video>`:`<img src="${s.src}" alt="Story">`)));m.append(sr);
+ m.append($('h2','','Photo Room'),$('p','mut','Your own photos, videos and thoughts. Videos stay only for this session in the prototype.'));
+ const pr=$('div','panel',`<label class="btn alt" style="display:block;text-align:center">+ Add photo or video<input type="file" accept="image/*,video/*" hidden></label><label for="nt">Write a thought</label><textarea id="nt" rows="2"></textarea><button class="btn" style="margin-top:8px">Save thought</button>`);
+ pr.querySelector('input').onchange=e=>addMedia(e.target.files[0],'room');pr.querySelector('button').onclick=()=>{const t=q('#nt').value.trim();if(t){ROOM.unshift({by:state.user.email,note:t,d:Date.now()});store.set('room',ROOM.filter(x=>!x.v));render()}};m.append(pr);
+ const g=$('div','grid');ROOM.filter(mineOnly).forEach(r=>g.append($('div','panel',r.src?(r.v?`<video src="${r.src}" controls style="width:100%"></video>`:`<img src="${r.src}" alt="Photo" style="width:100%;border-radius:12px">`):esc(r.note))));m.append(g)}
+
+/* ---- panels: agency, seller, admin ---- */
+function pickImg(el){const f=el.files[0];if(f)shrink(f,d=>{PU=d;const p=q('#pv');p.src=d;p.style.display='block'})}
+const fld=(id,l,t,v,ph)=>`<label for="${id}">${l}</label><input id="${id}" ${t?`type="${t}"`:''} value="${esc(v||'')}" placeholder="${ph||''}">`;
+function listing(ad,me){const all=[...ULIST].filter(x=>ad||x.who===me);const w=$('div');w.append($('h2','',ad?'Listings added by users':'My listings'));if(!all.length)w.append($('p','mut','Nothing yet.'));
+ all.forEach(x=>{const c=$('div','panel',`<b>${x.t}</b><br><span class="mut">${x.k} · ${money(x.p)} · ${x.who}</span> <button class="chip">Delete</button>`);c.querySelector('button').onclick=()=>{ULIST=ULIST.filter(y=>y.id!==x.id);persist();render()};w.append(c)});return w}
+function panel(m){const u=state.user,r=u.role,me=esc(u.name),ad=r==='Admin';
+ if(ad){const rev=BK.reduce((a,b)=>a+b.tot,0)+48200,fee=BK.reduce((a,b)=>a+b.fee,0)+4820,top=[['Samarkand Classic',64],['Dubai Safari',51],['Plov Masterclass',47],['Maldives',33],['Bukhara & Khiva',29]];
+  m.append($('h1','','Admin dashboard'),$('p','mut','Sample figures plus real bookings made on this device.'));const g=$('div','grid');[['Bookings',BK.length+312],['Revenue',money(rev)],['Platform fee (10%)',money(fee)],['Agency payouts (90%)',money(rev-fee)]].forEach(([a,b])=>g.append($('div','panel',`<span class="mut">${a}</span><h2>${b}</h2>`)));m.append(g,$('h2','','Top sellers'));
+  top.forEach(([a,b])=>m.append($('div','',`<div class="row" style="justify-content:space-between;margin:2px 0"><span>${a}</span><b>${b}</b></div><div style="height:8px;border-radius:4px;background:var(--ln)"><div style="height:8px;border-radius:4px;background:var(--bur);width:${b}%"></div></div>`)));
+  m.append($('h2','','Agencies awaiting approval'));['Silk Road Dreams','Safar Travel','Anur Tour'].forEach(a=>{const c=$('div','panel',`${a} <button class="chip">Approve</button>`);c.querySelector('button').onclick=e=>e.target.replaceWith('✓ Approved');m.append(c)});m.append(listing(1,me));return}
+ const my=BK.filter(b=>b.who===me),earn=my.reduce((a,b)=>a+b.pay,0),k=r==='Seller'?'product':PF,c=AG[me]||['',''];
+ m.append($('h1','',r==='Seller'?'Shop panel':'Agency panel'),$('p','mut',`${u.name} · <b>Approved</b> (demo)`));const g=$('div','grid');[['Listings',ULIST.filter(x=>x.who===me).length],['Orders',my.length],['Earnings (90%)',money(earn)]].forEach(([a,b])=>g.append($('div','panel',`<span class="mut">${a}</span><h2>${b}</h2>`)));m.append(g);
+ if(r==='Tour agency'){const t=$('div','chips');[['tour','Tour package'],['event','Event demand']].forEach(([v,l])=>{const b=$('button','chip',l);b.setAttribute('aria-pressed',PF===v);b.onclick=()=>{PF=v;render()};t.append(b)});m.append(t)}
+ if(k==='event'){demandBoard(m);return}let h=`<h2>${{tour:'New tour package',event:'New local event',product:'New product'}[k]}</h2>${fld('f_t','Title')}`;
+ if(k==='tour')h+=fld('f_c','Country')+`<div class="two" style="gap:10px"><div>${fld('f_d','Days','number')}</div><div>${fld('f_p','Price per person (USD)','number')}</div></div><label>Best seasons</label><div class="chips">${['wi','sp','su','au'].map(s=>`<label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="s_${s}"> ${SN[s]}</label>`).join('')}</div><label for="f_cl">Climate</label><select id="f_cl"><option value="warm">Warm</option><option value="mod">Moderate</option><option value="cold">Cold</option></select><label for="f_fa">Suitable for</label><select id="f_fa"><option value="b">Families and adults</option><option value="f">Families</option><option value="a">Adults only</option></select><label for="f_in">What is included (comma separated)</label><textarea id="f_in" rows="2" placeholder="Flights, Hotel 4*, Breakfast, Guide"></textarea>`;
+ else if(k==='event')h+=`<label for="f_cat">Category</label><select id="f_cat">${['Food','Craft','Culture','Festival','Adventure'].map(x=>`<option>${x}</option>`).join('')}</select><div class="two" style="gap:10px"><div>${fld('f_h','Hours','number')}</div><div>${fld('f_p','Price per person (USD)','number')}</div></div>`;
+ else h+=fld('f_p','Price (USD)','number')+fld('f_sh','Shop or master name','',u.name)+fld('f_ds','Short description');
+ h+=`<label>Photo</label><input type="file" accept="image/*" onchange="pickImg(this)"><img id="pv" alt="Preview" style="display:none;width:100%;height:140px;object-fit:cover;border-radius:12px;margin-top:8px">${fld('f_ph','Contact phone','tel',c[0],'+998 90 123 45 67')}${fld('f_tg','Telegram','',c[1]==='—'?'':c[1],'@username')}<p class="err" id="fe"></p><button class="btn" id="fs">Publish</button>`;
+ m.append($('div','panel',h));q('#fs').onclick=()=>{const g=i=>q('#'+i)?esc(q('#'+i).value.trim()):'',t=g('f_t'),p=parseFloat(g('f_p'));if(!t||!(p>0)){q('#fe').textContent='Enter a title and a valid price.';return}
+  const b={id:'u'+Date.now(),u:1,t,p,who:me,a:['dome','city','craft','food','mount'][Math.floor(Math.random()*5)],n:Math.floor(Math.random()*6),up:PU||''};if(g('f_ph'))AG[me]=[g('f_ph'),g('f_tg')||'—'];
+  if(k==='tour')ULIST.unshift({...b,k,c:g('f_c')||'Uzbekistan',d:parseInt(g('f_d'))||3,se:['wi','sp','su','au'].filter(s=>q('#s_'+s).checked).join(' ')||'sp su',cl:g('f_cl'),fa:g('f_fa'),inc:g('f_in')});
+  else if(k==='event')ULIST.unshift({...b,k,h:parseFloat(g('f_h'))||2,cat:g('f_cat')});else ULIST.unshift({...b,k,shop:g('f_sh')||me,desc:g('f_ds'),cat:'Handmade',loc:'Uzbekistan'});
+  PU='';persist();toast('Published');render()};
+ m.append(listing(0,me),$('h2','','Orders'));if(!my.length)m.append($('p','mut','No orders yet.'));my.forEach(b=>m.append($('div','panel',`<b>${b.t}</b><br><span class="mut">${b.id} · ${b.d}</span> · ${money(b.pay)}`)))}
+
+/* ===== Silkora v3: persistent accounts, hosts, event demand, mobile/web views ===== */
+const HERO_MP4='img/hero.mp4',YT_ID='XcdmnfFx6iY',YT_START=65;
+let MODE=store.get('sk_mode',null)||(innerWidth<760?'mobile':'web'),AUTHTAB=null,UDB=store.get('sk_users_db',[]),RQ=store.get('rq',[]),HOSTU=store.get('hosts_u',[]),EST=store.get('est',{}),HF={q:'',co:'',pr:'',max:50,ty:'',of:'',mo:''},HP=[];
+HOSTU.forEach(h=>h.up=(h.photos||[])[0]);
+{const s=store.get('sk_session',null);state.user=s?UDB.find(x=>x.id===s)||null:null;store.set('user',null)}
+const saveUser=()=>store.set('sk_users_db',UDB),persistH=()=>store.set('hosts_u',HOSTU.map(({up,...r})=>r)),saveE=()=>store.set('est',EST);
+const myHost=()=>HOSTU.find(x=>x.ownerId===(state.user||{}).id);
+
+/* ---- photos from the prompt document ---- */
+(()=>{const o={},p=n=>String(n).padStart(2,'0');for(let i=1;i<=30;i++)o['h'+i]=`img/host-${p(i)}.jpg`;for(let i=1;i<=22;i++)o['tp'+i]=`img/tour-${p(i)}.jpg`;['camel','yurt','bazaar','music','mahalla','vineyard','flowers','somsa','lazgi','dairy'].forEach(k=>o['ev_'+k]=`img/event-${k}.jpg`);['plates','vase','scarf','cloth','suzani','kilim','chapan','jewelry','asal'].forEach(k=>o['mk_'+k]=`img/market-${k}.jpg`);Object.assign(IMG,o)})();
+
+/* ---- tours: the 22 packages from the document ---- */
+{const T22=['Istanbul & Cappadocia','Dubai City & Desert Safari','Maldives Island Escape','Cairo & Red Sea','Tbilisi & the Caucasus','Bali Island Retreat','Tokyo & Kyoto','Tajikistan: Seven Lakes','Vietnam: Hanoi & Ha Long Bay','Bangkok & Phuket','Sri Lanka: Tea & Beaches','Beijing & Shanghai','Seoul & Jeju Island','Baku: Land of Fire','Bahamas Islands','Paris & Rome','Issyk-Kul Lake','Almaty & Charyn Canyon','Darvaza Gas Crater','Aydarkul Yurt Camp','Dubai & Abu Dhabi','Bali: Ubud Culture'],old=TR.splice(0);T22.forEach((t,i)=>TR.push({...old.find(x=>x.t===t),id:'t'+i,im:'tp'+(i+1),n:i}));['Samarkand Classic','Bukhara & Khiva','Aral Sea & Moynaq','Chimgan & Charvak Trek','Fergana Valley Crafts','Karakalpakstan Fortresses','Great Silk Road: 4 Cities','Zaamin & Turkestan Mountains'].forEach((t,j)=>{const o=old.find(x=>x.t===t);if(o)TR.push({...o,id:'t'+(22+j),n:22+j})})}
+
+/* ---- events: platform-defined, agencies claim them after demand is shown ---- */
+{const D=[['From Dough to Non: Traditional Bread-Making','food',28,3,'Food','non',34,'Knead, shape and bake your own non in a wood-fired tandoor with a local baker.'],['Plov Masterclass with a Local Oshpaz','food',35,4,'Food','plov',58,'Cook the national dish from scratch in a kazan and share the table with your hosts.'],['Dress Like an Uzbek: National Costume Experience','craft',30,2,'Culture','mk_chapan',26,'Try on chapans, doppi and ikat dresses, learn what they mean and take your photos.'],['Stories in Every Stitch: Suzani Workshop','craft',40,3,'Craft','mk_suzani',21,'Learn the motifs of suzani and embroider your own small piece with a master.'],['Become a Potter for a Day','vase',32,3,'Craft','vase',39,'Shape and paint a ceramic piece on the wheel in a family workshop.'],['One Evening, A Thousand Melodies: Traditional Music Experience','dome',25,2,'Culture','ev_music',17,'Hear the dutar, rubab and doira played live and try the instruments yourself.'],['The Art of Uzbek Tea Ceremony','food',15,1.5,'Food','plates',29,'Discover tea etiquette, blends and the hospitality rituals of the choyxona.'],['A Day in a Mahalla','dome',20,5,'Culture','ev_mahalla',47,'Spend a day in a traditional neighbourhood: homes, shops and the local gathering place.'],['Vineyard Life: Grape Harvest Experience','flower',45,5,'Adventure','ev_vineyard',33,'Pick grapes, press juice and taste what the harvest becomes.'],['The Flavours of the Silk Road: Traditional Bazaar Food Tour','food',30,3,'Food','ev_bazaar',52,'Walk the market lanes tasting spices, dried fruit, breads and sweets.'],['Flowers Festival','flower',12,4,'Festival','ev_flowers',44,'Stroll through blooming gardens with music and craft stalls.'],['Horseback Journey Through Uzbek Countryside','mount',55,4,'Adventure','hike',19,'Ride through villages and orchards with a local guide.'],['The Silk Road Behind the Silk: Traditional Silk-Making','craft',33,3,'Craft','ikat',24,'See cocoons become thread and fabric, from reeling to ikat weaving.'],['Somsa Under the Stars','food',27,3,'Food','ev_somsa',31,'Fold and bake somsa in a tandoor, then eat them outdoors under the night sky.'],['Dance Like a Local: Lazgi Experience','craft',22,2,'Culture','ev_lazgi',27,'Learn the steps and arm movements of Khorezm lazgi from professional dancers.'],['A Night in a Traditional Yurt','yurt',60,14,'Adventure','ev_yurt',41,'Sleep in a felt yurt with dinner and breakfast in the steppe.'],['Nowruz: The Celebration of New Beginnings','flower',18,4,'Festival','sum',38,'Celebrate the spring new year with sumalak, music and traditional games.'],['Carving History into Wood: Traditional Woodcarving Workshop','vase',38,3,'Craft','wood',16,'Chisel an ornament with a woodcarver in a historic workshop.'],['A Taste of Village Life: Traditional Dairy-Making Experience','food',26,3,'Food','ev_dairy',22,'Meet the animals and make butter, qatiq and cheese the village way.'],['Across the Desert: Camel Caravan Experience','desert',65,5,'Adventure','ev_camel',36,'Cross the dunes with a camel caravan and watch the sun go down.'],['Zipline and Extreme Sports Day','mount',35,6,'Adventure','zip',29,'Fly over the Chimgan valley on ziplines and try a day of extreme sports with certified instructors.']];
+EVS.splice(0);D.forEach((x,i)=>EVS.push({id:'e'+i,k:'event',t:x[0],a:x[1],p:x[2],est:x[2],h:x[3],cat:x[4],im:x[5],seed:x[6],desc:x[7],who:'',n:i}))}
+const evS=id=>EST[id]||(EST[id]={int:[],claim:null}),evCount=e=>e.seed+evS(e.id).int.length,lvl=n=>n>=40?'High':n>=25?'Medium':'Low';
+const applyClaims=()=>EVS.forEach(e=>{const c=(EST[e.id]||{}).claim;if(c){e.who=c.name;e.p=c.price;e.date=c.date}});applyClaims();
+const fdate=s=>{try{return new Date(s).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}catch(e){return s}};
+
+/* ---- market: the 9 items from the document ---- */
+PRODS.splice(0);[['Ceramic plate set (6)',65,'Mixed national patterns, hand-painted','Chorsu Bazaar Ceramics Row','Tashkent','Ceramics','mk_plates'],['Cobalt and gold hand-painted vase',55,'Floral motif, studio-made','Clay and Gold Atelier','Samarkand','Ceramics','mk_vase'],['Ikat scarf',38,'Silk-cotton blend','Trading Domes Silk Shop','Bukhara','Textiles','mk_scarf'],['Block-printed tablecloth',45,'Carved wood-block, natural dyes','Old City Block-Print Studio','Bukhara','Textiles','mk_cloth'],['Suzani wall hanging',85,'Embroidered, red floral','Bukhara Suzani House','Bukhara','Textiles','mk_suzani'],['Wool kilim rug',140,'Natural-dye wool','Shahrisabz Weavers Cooperative','Shahrisabz','Carpets','mk_kilim'],['Ikat chapan robe',120,'Traditional coat, lined','Feruza Tailors','Tashkent','Clothing','mk_chapan'],['Jewelry antiques',95,'Silver pieces with traditional ornament','Silver Lane Antiques','Samarkand','Jewelry','mk_jewelry'],['Traditional Asal',12,'Local honey, harvested by small beekeepers','Fergana Beekeepers','Fergana','Food','mk_asal']].forEach((x,i)=>PRODS.push({id:'p'+i,k:'product',t:x[0],p:x[1],desc:x[2],shop:x[3],loc:x[4],cat:x[5],im:x[6],a:'craft',who:x[3],n:i}));
+
+/* ---- hosts: 30 profiles from the document ---- */
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],RTY={P:'Private room',A:'Apartment',T:'Traditional house',Y:'Yurt',C:'Cabin / mountain room',F:'Family guest room'},OFT={W:'Walking tour',F:'Food & tea',H:'Hiking & nature',K:'Workshop / class',R:'Horse riding',C:'Culture & history'};
+const mset=s=>{if(/all year|weekends/i.test(s))return MN.map((_,i)=>i);const r=[];(s.match(/[A-Z][a-z]{2}–[A-Z][a-z]{2}/g)||[]).forEach(x=>{const[a,b]=x.split('–').map(y=>MN.indexOf(y));for(let i=a;;i=(i+1)%12){r.push(i);if(i===b)break}});return r};
+const HOSTD=[['Azizbek Karimov','Uzbekistan','Samarkand','Private room, shared bathroom','Registan walking tour, tea',0,'Free','Mar–May, Sep–Nov','@uz01_host','P','WF'],['Madina Rakhimova','Uzbekistan','Bukhara','Traditional courtyard room','Homemade breakfast, Old City tour',12,'$12/night','All year','@uz02_host','T','FW'],['Sardor Matyakubov','Uzbekistan','Khiva','Traditional mud-brick guest room','Ichan-Qal’a tour, sunrise walk',0,'Free','Apr–Jun, Sep–Oct','@uz03_host','T','WC'],['Dilnoza Tursunova','Uzbekistan','Tashkent','Apartment, private room','Metro tour, local food experience',0,'Free','Weekends','@uz04_host','A','WF'],['Jasur Allambergenov','Uzbekistan','Nukus','Private room, AC','Savitsky Museum, Karakalpak culture',20,'$20/night','Apr–Oct','@uz05_host','P','C'],['Aigerim Nurgaliyeva','Kazakhstan','Almaty','Apartment, private room','City walk, local cafés',0,'Free','All year','@kz06_host','A','WF'],['Dias Beketov','Kazakhstan','Turkistan','Family guest room','Yasawi Mausoleum tour, Kazakh tea',18,'$18/night','Mar–May, Sep–Nov','@kz07_host','F','CF'],['Arman Sadykov','Kazakhstan','Almaty outskirts','Wooden mountain cabin','Hiking, outdoor breakfast',35,'$35/night','May–Oct','@kz08_host','C','HF'],['Amina Zhaksybek','Kazakhstan','Shymkent','Family home, private room','Kazakh cooking class, bazaar visit',0,'Free; cooking $8','All year','@kz09_host','F','KF'],['Aibek Omuraliev','Kyrgyzstan','Bishkek','Apartment, private room','City walking tour',0,'Free','All year','@kg10_host','A','W'],['Meerim Asanova','Kyrgyzstan','Song-Kul','Traditional yurt','Horse riding, nomadic lifestyle',30,'$30/night','Jun–Sep','@kg11_host','Y','RH'],['Nurlan Turgunbaev','Kyrgyzstan','Karakol','Wooden guesthouse room','Hiking, local dinner',15,'$15/night','May–Oct','@kg12_host','C','HF'],['Aizada Ismailova','Kyrgyzstan','Issyk-Kul','Lakeside family home','Beach access, homemade jam',0,'Free','Jun–Sep','@kg13_host','F','F'],['Farzona Rahmonova','Tajikistan','Dushanbe','Apartment, private room','City walk, traditional tea',0,'Free','All year','@tj14_host','A','WF'],['Behruz Safarov','Tajikistan','Panjakent','Traditional family guesthouse','Fann Mountains trip, local food',22,'$22/night','Apr–Oct','@tj15_host','T','HF'],['Shabnam Nazarova','Tajikistan','Murghab','Village home, warm room','Pamiri culture, traditional tea',25,'$25/night','Jun–Sep','@tj16_host','F','CF'],['Merjen Atayeva','Turkmenistan','Ashgabat','Modern apartment, private room','Architecture tour',0,'Free','All year, by arrangement','@tm17_host','A','C'],['Merdan Orazov','Turkmenistan','Mary','Family guest room','Ancient Merv tour, local lunch',25,'$25/night','Mar–May, Sep–Nov','@tm18_host','F','CF'],['Ayna Berdimuhamedova','Turkmenistan','Dashoguz','Traditional house, guest room','Kunya-Urgench tour, Turkmen tea',20,'$20/night','Apr–Jun, Sep–Oct','@tm19_host','T','CF'],['Leyla Mammadova','Azerbaijan','Baku','Apartment, private bedroom','Old City walk, Azerbaijani tea',0,'Free','All year','@az20_host','A','WF'],['Rashad Aliyev','Azerbaijan','Sheki','Traditional courtyard room','Sheki halva tasting, silk workshop',28,'$28/night','Apr–Oct','@az21_host','T','FK'],['Nino Beridze','Georgia','Tbilisi','Apartment, private room','Old Tbilisi walking tour',0,'Free','All year','@ge22_host','A','W'],['Giorgi Kapanadze','Georgia','Kakheti','Family vineyard guest room','Grape harvest, Georgian dinner',40,'$40/night','Sep–Oct','@ge23_host','F','FH'],['Mariam Gelashvili','Georgia','Kazbegi','Mountain guest room','Hiking, local breakfast',30,'$30/night','May–Oct','@ge24_host','C','HF'],['Arpi Petrosyan','Armenia','Yerevan','Apartment, private room','Soviet architecture tour',0,'Free','All year','@am25_host','A','C'],['Tigran Harutyunyan','Armenia','Dilijan','Stone house, garden room','Forest walk, Armenian breakfast',24,'$24/night','Apr–Nov','@am26_host','T','HF'],['Elif Demir','Türkiye','Istanbul','Apartment, private room','Ferry routes, local food walk',0,'Free','All year','@tr27_host','A','WF'],['Mehmet Yilmaz','Türkiye','Cappadocia','Traditional stone house','Sunrise viewpoint, pottery workshop',45,'$45/night','Mar–Jun, Sep–Nov','@tr28_host','T','KH'],['Zeynep Kaya','Türkiye','Şanlıurfa','Family guest room','Sıra gecesi, traditional dinner',30,'$30/night','All year','@tr29_host','F','CF'],['Dilraba Yusup','China','Kashgar, Xinjiang','Uyghur courtyard guest room','Uyghur cooking, bazaar tour, tea',30,'$30/night','Apr–Oct','@cn30_host','T','FW']].map((x,i)=>({id:'hd'+(i+1),demo:1,im:'h'+(i+1),a:'craft',n:i,name:x[0],country:x[1],city:x[2],room:x[3],offer:x[4],price:x[5],priceNote:x[6],avail:x[7],handle:x[8],type:x[9],tags:x[10].split(''),months:mset(x[7])}));
+const allH=()=>[...HOSTU.filter(h=>h.active),...HOSTD];
+
+/* ---- views, header, bottom nav ---- */
+Object.assign(I,{h:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>'});
+const SVG=b=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const TABS=u=>{const t=[['explore','Explore',I.e],['tours','Tours',I.t],['events','Events',I.v],['market','Market',I.m]];if(u.role==='Traveller'&&u.mode==='host')t.unshift(['host','Hosting',I.h]);if(u.role==='Seller'||u.role==='Tour agency'||u.role==='Admin')t.push(['panel',u.role==='Admin'?'Admin':u.role==='Seller'?'Shop':'Agency',I.p]);t.push(['profile','Profile',I.u]);return t};
+bar=function(){let b=q('#bar');if(!b){b=document.createElement('div');b.id='bar';document.body.append(b)}const u=state.user;if(!u){b.style.display='none';return}b.style.display='';const T=TABS(u);
+ b.innerHTML='<div role="navigation" aria-label="Main">'+T.map(t=>`<button ${state.view===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="23" height="23" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join('')+'</div>';b.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>go(T[i][0]))};
+function setMode(m){const u=state.user;if(m==='host'&&!myHost()){hostForm();return}u.mode=m;saveUser();go(m==='host'?'host':'explore')}
+function hdr(){const h=q('header');let x=q('#hx');if(!x){x=document.createElement('div');x.id='hx';h.insertBefore(x,q('.sos'))}const u=state.user;
+ x.innerHTML=(u&&u.role==='Traveller'?`<div class="seg" role="group" aria-label="Role"><button aria-pressed="${u.mode!=='host'}" data-m="traveller">Traveller</button><button aria-pressed="${u.mode==='host'}" data-m="host">Host</button></div>`:'')+`<button class="mdb" aria-label="Mobile view" title="Mobile view" aria-pressed="${MODE==='mobile'}" data-v="mobile">${SVG('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>')}</button><button class="mdb" aria-label="Web view" title="Web view" aria-pressed="${MODE==='web'}" data-v="web">${SVG('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>')}</button>`;
+ x.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));x.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{MODE=b.dataset.v;store.set('sk_mode',MODE);render()})}
+render=function(){const u=state.user;document.body.dataset.mode=MODE;hdr();const nv=q('#nav');nv.innerHTML='';const m=q('#main');m.innerHTML='';
+ if(!u){stopCam();authV(m);bar();return}
+ const T=TABS(u);if(!T.some(t=>t[0]===state.view)&&!['trip','sign'].includes(state.view))state.view=u.mode==='host'&&u.role==='Traveller'?'host':'explore';
+ if(state.view!=='sign')stopCam();({explore,tours,events,market,profile,panel,host:hostPanel,trip,sign})[state.view](m);bar();
+ if(MODE==='web')T.forEach(t=>{const b=$('button','',t[1]);if(t[0]===state.view)b.setAttribute('aria-current','page');b.onclick=()=>go(t[0]);nv.append(b)})};
+
+/* ---- registration and login (accounts persist in the browser database) ---- */
+async function hpw(pw,salt){const d=new TextEncoder().encode(salt+pw);if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',d);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of salt+pw)h=((h<<5)+h+c.charCodeAt(0))|0;return'x'+h}
+function authV(m){const reg=AUTHTAB?AUTHTAB==='reg':!UDB.length;
+ m.append($('div','hero heroanim',`<div class="hbg" style="background-image:url(${IMG.reg})"></div><div class="hov"></div><div class="htx"><h1>Welcome to Silkora</h1><p>${reg?'Create your account once. Next time, simply log in.':'Welcome back. Log in with your email and password.'}</p></div>`));
+ const c=$('div','panel',`<div class="seg" style="margin-bottom:8px"><button aria-pressed="${!reg}" id="tl">Log in</button><button aria-pressed="${reg}" id="tr">Register</button></div>${reg?'<label for="au_n">Full name</label><input id="au_n" autocomplete="name">':''}<label for="au_e">Email</label><input id="au_e" type="email" autocomplete="email"><label for="au_p">Password (min 8 characters)</label><input id="au_p" type="password" autocomplete="${reg?'new-password':'current-password'}">${reg?`<label for="au_c">Country</label><input id="au_c" autocomplete="country-name"><label for="au_r">I want to join as</label><select id="au_r"><option>Traveller</option><option>Host</option><option>Seller</option><option>Tour agency</option></select>`:''}<p class="err" id="au_err" role="alert"></p><button class="btn" id="au_go" style="width:100%">${reg?'Create account':'Log in'}</button>`);m.append(c);
+ q('#tl').onclick=()=>{AUTHTAB='login';render()};q('#tr').onclick=()=>{AUTHTAB='reg';render()};q('#au_go').onclick=()=>doAuth(reg);c.onkeydown=e=>{if(e.key==='Enter')doAuth(reg)}}
+async function doAuth(reg){const e=q('#au_e').value.trim().toLowerCase(),p=q('#au_p').value,er=q('#au_err');
+ if(!/^\S+@\S+\.\S+$/.test(e))return er.textContent='Enter a valid email address.';if(p.length<8)return er.textContent='Password must have at least 8 characters.';
+ if(reg){const n=q('#au_n').value.trim();if(n.length<2)return er.textContent='Enter your full name.';if(UDB.find(x=>x.email===e)){AUTHTAB='login';render();q('#au_err').textContent='This email is already registered. Please log in.';return}
+  const salt=Math.random().toString(36).slice(2)+Date.now(),r=['Traveller','Host','Seller','Tour agency'].includes(q('#au_r').value)?q('#au_r').value:'Traveller',u={id:'u'+Date.now(),name:n,email:e,country:q('#au_c').value.trim(),role:r==='Host'?'Traveller':r,mode:r==='Host'?'host':'traveller',salt,pw:await hpw(p,salt),created:Date.now(),acc:[],lang:'English'};
+  UDB.push(u);saveUser();state.user=u;store.set('sk_session',u.id);if(!store.get('sk_mode',null))MODE=innerWidth<760?'mobile':'web';state.view=r==='Host'?'host':u.role==='Traveller'?'explore':'panel';render();if(r==='Host')hostForm();return}
+ const u=UDB.find(x=>x.email===e);if(!u||u.pw!==await hpw(p,u.salt))return er.textContent='Email or password is incorrect.';
+ state.user=u;store.set('sk_session',u.id);if(!store.get('sk_mode',null))MODE=innerWidth<760?'mobile':'web';state.view=u.role==='Traveller'?(u.mode==='host'?'host':'explore'):'panel';render()}
+const logout=()=>{state.user=null;store.set('sk_session',null);AUTHTAB='login';render()};
+
+/* ---- Explore: hero animation, hosts, transport guide ---- */
+function startYT(box){if(HERO_MP4||matchMedia('(prefers-reduced-motion: reduce)').matches||!q('#ytbg'))return;
+ const fit=()=>{const f=box.querySelector('iframe');if(!f)return;const s=Math.max(box.clientWidth/16,box.clientHeight/9);f.style.width=s*16+'px';f.style.height=s*9+'px'};
+ const mk=()=>{try{new YT.Player('ytbg',{videoId:YT_ID,playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:YT_ID,start:YT_START,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onReady:e=>{fit();e.target.mute();e.target.playVideo()},onStateChange:e=>{if(e.data===1){fit();box.classList.add('vid-on')}},onError:()=>box.classList.remove('vid-on')}})}catch(e){}};
+ addEventListener('resize',fit);if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;if(!q('#ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.append(s)}}}
+const GAL=[['reg','Registan, Samarkand'],['buk','Kalon Minaret, Bukhara'],['sum','Sumalak cooking'],['non','Tandoor non bread'],['plates','Ceramic plates'],['ikat','Ikat textiles']];
+explore=function(m){const hero=$('div','hero heroanim',`<div class="hbg" style="background-image:url(${IMG.reg})"></div>${HERO_MP4?`<video class="hvid" src="${HERO_MP4}" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>`:'<div class="yt"><div id="ytbg"></div></div>'}<div class="hov"></div><div class="htx"><h1>Travel beyond destinations.<br>Experience cultures.</h1><p>AI planning, local hosts, inclusive access and a sign-to-text assistant, starting in Uzbekistan.</p></div>`);
+ if(HERO_MP4)hero.classList.add('vid-on');m.append(hero);startYT(hero);
+ const gal=$('div','gal');GAL.forEach(([k,t])=>gal.append($('div','tile',`<img src="${IMG[k]}" alt="${t}" loading="lazy"><span>${t}</span>`)));m.append(gal);
+ const l=$('div','chips');[['trip','✦ My Trip planner'],['sign','🤟 Sign Assist']].forEach(([v,t])=>{const b=$('button','chip',t);b.onclick=()=>go(v);l.append(b)});m.append(l);
+ hostsSection(m);transportGuide(m)};
+function hostsSection(m){m.append($('h2','','Hosts'),$('p','mut','Stay with a local host, free or for a small fee. Host contacts in this list are demo data.'));
+ const L0=allH(),box=$('div','panel'),out=$('div'),f=HF,cs=[...new Set(L0.map(h=>h.country))].sort(),ch=(k,v,l)=>`<button class="chip" data-k="${k}" data-v="${v}">${l}</button>`;
+ box.innerHTML=`<label for="hq">Search hosts</label><input id="hq" type="search" placeholder="Name, city, tour, breakfast…" value="${esc(f.q)}"><div class="two" style="gap:10px"><div><label for="hco">Country</label><select id="hco"><option value="">All countries</option>${cs.map(c=>`<option ${f.co===c?'selected':''}>${c}</option>`).join('')}</select></div><div><label for="hmo">Available in</label><select id="hmo"><option value="">Any month</option>${MN.map((x,i)=>`<option value="${i}" ${f.mo===String(i)?'selected':''}>${x}</option>`).join('')}</select></div></div>
+<label>Price</label><div class="chips">${ch('pr','free','Free')}${ch('pr','paid','Small fee')}</div><label for="hmx">Max fee per night: <b id="hmv">$${f.max}</b></label><input id="hmx" type="range" min="5" max="50" step="5" value="${f.max}">
+<label>Room type</label><div class="chips">${Object.entries(RTY).map(([k,v])=>ch('ty',k,v)).join('')}</div><label>What the host offers</label><div class="chips">${Object.entries(OFT).map(([k,v])=>ch('of',k,v)).join('')}<button class="chip" id="hcl">Clear all</button></div>`;
+ m.append(box,out);
+ const draw=()=>{box.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',HF[b.dataset.k]===b.dataset.v));const s=HF.q.toLowerCase(),L=allH().filter(h=>(!s||(h.name+h.city+h.country+h.offer+h.room).toLowerCase().includes(s))&&(!HF.co||h.country===HF.co)&&(!HF.pr||(HF.pr==='free'?h.price===0:h.price>0))&&h.price<=HF.max&&(!HF.ty||h.type===HF.ty)&&(!HF.of||h.tags.includes(HF.of))&&(HF.mo===''||h.months.includes(+HF.mo)));
+  out.innerHTML=`<p class="mut">${L.length} of ${allH().length} hosts</p>`;const g=$('div','grid');L.forEach(h=>{const c=$('div','card',`<div class="img" style="${bgOf(h)};height:200px">${esc(h.name)}</div><div class="b"><b>${esc(h.city)}, ${esc(h.country)}</b><span>${esc(h.room)}</span><span class="mut">🎁 ${esc(h.offer)}</span><span class="tag">${esc(h.priceNote)}</span><span class="mut">📅 ${esc(h.avail)}</span><div class="row"><button class="btn">Request stay</button><button class="btn alt">Details</button></div></div>`);const[a,b]=c.querySelectorAll('button');a.onclick=()=>reqStay(h.id);b.onclick=()=>hostDetail(h.id);g.append(c)});out.append(g);if(!L.length)out.append($('p','mut','No hosts match. Try removing a filter.'))};
+ box.onclick=e=>{const b=e.target.closest('[data-k]');if(b){HF[b.dataset.k]=HF[b.dataset.k]===b.dataset.v?'':b.dataset.v;draw()}if(e.target.id==='hcl'){Object.assign(HF,{q:'',co:'',pr:'',max:50,ty:'',of:'',mo:''});render()}};
+ q('#hq').oninput=e=>{HF.q=e.target.value;draw()};q('#hco').onchange=e=>{HF.co=e.target.value;draw()};q('#hmo').onchange=e=>{HF.mo=e.target.value;draw()};q('#hmx').oninput=e=>{HF.max=+e.target.value;q('#hmv').textContent='$'+HF.max;draw()};draw()}
+function hostDetail(id){const h=allH().find(x=>x.id===id);if(!h)return;const ph=h.photos&&h.photos.length>1?`<div class="gal">${h.photos.map(s=>`<div class="tile"><img src="${s}" alt="Room photo"></div>`).join('')}</div>`:`<div style="${bgOf(h)};height:210px;border-radius:14px;margin-bottom:10px"></div>`;
+ mdl(`${ph}<h2>${esc(h.name)}</h2><p class="mut">${esc(h.city)}, ${esc(h.country)} · ${esc(h.priceNote)}</p><p><b>Room:</b> ${esc(h.room)}${h.cond?` · ${esc(h.cond)}`:''}</p>${h.desc?`<p>${esc(h.desc)}</p>`:''}<p><b>Offers:</b> ${esc(h.offer)}</p><p><b>Available:</b> ${esc(h.avail)}</p>${h.fac&&h.fac.length?`<p><b>Facilities:</b> ${h.fac.map(esc).join(', ')}</p>`:''}${(h.reqs&&h.reqs.length)||h.reqText?`<p><b>Hosting requirements:</b> ${[...(h.reqs||[]),h.reqText].filter(Boolean).map(esc).join(', ')}</p>`:''}${h.max?`<p><b>Max guests:</b> ${h.max}</p>`:''}${h.langs?`<p><b>Languages:</b> ${esc(h.langs)}</p>`:''}${h.demo?`<p class="mut">Contact (demo): ${esc(h.handle)}</p>`:''}<div class="row"><button class="btn" onclick="reqStay('${h.id}')">Request stay</button><button class="btn alt" onclick="mdl()">Close</button></div>`)}
+function reqStay(id){const h=allH().find(x=>x.id===id);mdl(`<h2>Request a stay with ${esc(h.name)}</h2><p class="mut">${esc(h.city)}, ${esc(h.country)} · ${esc(h.priceNote)}</p>${fld('rq_d','Arrival date','date')}${fld('rq_n','Nights','number',2)}${fld('rq_g','Guests','number',1)}<label for="rq_m">Message to the host</label><textarea id="rq_m" rows="3"></textarea><p class="err" id="rq_e"></p><div class="row"><button class="btn" onclick="rqGo('${id}')">Send request</button><button class="btn alt" onclick="mdl()">Cancel</button></div>`)}
+function rqGo(id){const h=allH().find(x=>x.id===id),d=q('#rq_d').value;if(!d)return q('#rq_e').textContent='Pick an arrival date.';RQ.unshift({id:'R'+Date.now(),hostId:id,hostName:h.name,from:state.user.email,name:state.user.name,date:d,nights:+q('#rq_n').value||1,guests:+q('#rq_g').value||1,msg:q('#rq_m').value.trim(),status:'pending'});store.set('rq',RQ);mdl();toast('Request sent to '+h.name)}
+const TGT=[['Transport tickets','ATTO, Uzrailways, Avtoticket'],['Flights','Uzbekistan Airways, Aviasales'],['Maps','Yandex Maps, Google Maps'],['Taxi','Yandex Go, Uklon, MyTaxi, Fasten'],['Delivery','Uzum Tezkor, Express24, Yandex Eats'],['Marketplaces','Uzum Market, Wildberries, Ozon'],['Payments','Click, Payme']];
+const LKS={'Uzbekistan Railways':'https://railway.uz','Uzbekistan Airways':'https://uzairways.com','Centrum Air':'https://centrum.air','Yandex Maps':'https://yandex.com/maps','2GIS':'https://2gis.uz','Google Maps':'https://maps.google.com','Yandex Go':'https://go.yandex','Express24':'https://express24.uz','Uzum Market':'https://uzum.uz','Wildberries':'https://wildberries.uz','Ozon':'https://ozon.uz','Click':'https://click.uz','Payme':'https://payme.uz','ATTO':'https://atto.uz','Avtoticket':'https://avtoticket.uz','Uklon':'https://uklon.uz','Uzum Tezkor':'https://uzum.uz','Yandex Eats':'https://eats.yandex.com'};
+const lk=n=>LKS[n]||'https://www.google.com/search?q='+encodeURIComponent(n+' Uzbekistan official website');
+const TGG=[['1. Public Transport & Travel Tickets',[['ATTO','Public transport payments and transport cards.'],['Uzbekistan Railways','Book train tickets, including Afrosiyob.'],['Avtoticket','Book intercity bus tickets.'],['Uzbekistan Airways','Domestic and international flight bookings.'],['Centrum Air','Book domestic and international flights.']]],['2. Maps & Navigation',[['Yandex Maps','Find locations, get directions, and explore public transport routes.'],['2GIS','Discover local businesses, restaurants, attractions, and addresses.'],['Google Maps','Navigate cities and find places of interest.']]],['3. Taxi Services',[['Yandex Go','Book taxis and arrange deliveries.'],['Uklon','Convenient taxi booking.'],['MyTaxi','Local taxi service.']]],['4. Food & Delivery Services',[['Uzum Tezkor','Order food and groceries.'],['Express24','Order meals from local restaurants.'],['Yandex Eats','Discover restaurants and order food.']]],['5. Online Shopping & Marketplaces',[['Uzum Market','Shop for a wide range of products online.'],['Wildberries','Shop for clothing, cosmetics, electronics, and more.'],['Ozon','Explore a wide selection of online products.']]],['6. Digital Payments',[['Click','Make payments, transfer money, and pay bills.'],['Payme','Convenient digital payments and money transfers.']]]];
+const LOGO={'ATTO':'atto','Uzbekistan Railways':'railways','Avtoticket':'avtoticket','Uzbekistan Airways':'uzairways','Centrum Air':'centrum','Yandex Maps':'ymaps','2GIS':'2gis','Google Maps':'gmaps','Yandex Go':'ygo','Uklon':'uklon','MyTaxi':'mytaxi','Uzum Tezkor':'uztezkor','Express24':'express24','Yandex Eats':'yeats','Uzum Market':'uzmarket','Wildberries':'wb','Ozon':'ozon','Click':'click','Payme':'payme'};
+function transportGuide(m){m.append($('h2','','Easy Travel'),$('div','panel',`<table class="tgt"><thead><tr><th>Category</th><th>Priority platforms</th></tr></thead><tbody>${TGT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`),$('h3','','Transportation Guide: Popular Apps in Uzbekistan'),$('p','','To make your journey around Uzbekistan easier and more convenient, we recommend using the following popular apps and digital services. Millions of people across Uzbekistan use these apps in their daily lives for booking tickets, navigating cities, ordering taxis, making payments, and shopping.'),$('p','mut','Whether you are travelling between cities or exploring local destinations, these apps will help you get around, save time, and enjoy a smoother travel experience.'));
+ TGG.forEach(([t,L])=>{m.append($('h3','',t));const g=$('div','grid');L.forEach(([n,d])=>g.append($('div','panel',`<div style="display:flex;align-items:center;gap:12px">${LOGO[n]?`<div class="tgl"><img src="img/logos/${LOGO[n]}.png" alt="${n} logo" loading="lazy"></div>`:''}<b>${n}</b></div><p class="mut" style="margin:8px 0">${d}</p><a class="btn alt" target="_blank" rel="noopener" href="${lk(n)}">Website</a>`)));m.append(g)});
+ m.append($('div','banner demo','<b>Travel tip:</b> Some services may require a local phone number or payment card. Check availability and payment options before travelling.'))}
+
+/* ---- local events: interest first, agencies claim ---- */
+const evCard=e=>{const cl=(EST[e.id]||{}).claim,mine=evS(e.id).int.includes(state.user.email),c=$('div','card',`<div class="img" style="${bgOf(e)}">${e.t}</div><div class="b"><span class="tag">${e.cat}</span><span class="mut">${e.h} h · ${cl?money(e.p):'about '+money(e.est)} per person</span><span>👥 ${evCount(e)} interested</span><span class="tag">${cl?'Organized · '+esc(fdate(cl.date)):'Gathering interest'}</span><button class="btn ${mine?'alt':''}">${mine?'✓ Interested':'I’m interested'}</button></div>`);c.style.cursor='pointer';c.onclick=()=>detail(e.id);c.querySelector('button').onclick=ev=>{ev.stopPropagation();toggleInt(e.id)};return c};
+function toggleInt(id){const s=evS(id),em=state.user.email;s.int=s.int.includes(em)?s.int.filter(x=>x!==em):[...s.int,em];saveE();const y=scrollY;render();scrollTo(0,y)}
+events=function(m){m.append($('h1','','Local Events'),$('p','mut','Tell us which experiences you want. When enough travellers are interested, a partner agency organizes the event and you can book your place.'));
+ const cb=$('div','chips');['','Food','Craft','Culture','Festival','Adventure'].forEach(c=>{const b=$('button','chip',c||'All');b.setAttribute('aria-pressed',EC===c);b.onclick=()=>{EC=c;render()};cb.append(b)});m.append(cb);
+ if(!EC){const em=state.user.email,seen=new Set(EVS.filter(e=>evS(e.id).int.includes(em)).map(e=>e.cat));let r=EVS.filter(e=>seen.has(e.cat)&&!evS(e.id).int.includes(em));const why=r.length?'Because you showed interest in similar experiences.':'Most wanted by travellers right now.';[...EVS].sort((a,b)=>evCount(b)-evCount(a)).forEach(e=>{if(!r.includes(e)&&!evS(e.id).int.includes(em))r.push(e)});
+  m.append($('h2','','Recommended for you'),$('p','mut',why));const row=$('div','gal');r.slice(0,5).forEach(e=>{const t=$('div','tile',`<div style="${bgOf(e)};width:100%;height:100%"></div><span>${e.t}</span>`);t.style.cursor='pointer';t.onclick=()=>detail(e.id);row.append(t)});m.append(row,$('h2','','All events'))}
+ const g=$('div','grid');EVS.filter(e=>!EC||e.cat===EC).forEach(e=>g.append(evCard(e)));m.append(g)};
+const _det=detail;detail=function(id){const e=findIt(id);if(!e||e.k!=='event')return _det(id);const cl=(EST[id]||{}).claim,mine=evS(id).int.includes(state.user.email);
+ mdl(`<div style="${bgOf(e)};height:200px;border-radius:14px;margin-bottom:10px"></div><h2>${e.t}</h2><p>${e.desc}</p><p class="mut">${e.cat} · ${e.h} hours · 👥 ${evCount(e)} interested</p>${cl?`<div class="panel"><b>Organized</b><br>📅 ${esc(fdate(cl.date))}<br>💵 ${money(cl.price)} per person · up to ${cl.cap} guests</div>`:`<div class="panel mut">Not scheduled yet. Register your interest: when enough travellers join, an agency will organize it, and you can book then. Estimated price: about ${money(e.est)} per person.</div>`}<ul><li>✅ Local host or master</li><li>✅ All materials</li><li>✅ Tea and a light snack</li></ul><div class="row">${cl?`<button class="btn" onclick="checkout('${id}')">Book now</button>`:''}<button class="btn ${cl||mine?'alt':''}" onclick="toggleInt('${id}');mdl()">${mine?'✓ Interested (tap to remove)':'I’m interested'}</button><button class="btn alt" onclick="mdl()">Close</button></div>`)};
+function demandBoard(m){const u=state.user;m.append($('h2','','Event demand board'),$('p','mut','Travellers register interest first. Claim an event to organize it: the first agency to claim gets the opportunity.'));
+ [...EVS].sort((a,b)=>evCount(b)-evCount(a)).forEach(e=>{const cl=(EST[e.id]||{}).claim,n=evCount(e),c=$('div','panel',`<div class="row" style="flex-wrap:nowrap;align-items:center"><div style="${bgOf(e)};width:72px;height:72px;border-radius:12px;flex:none"></div><div style="flex:1"><b>${e.t}</b><br><span class="mut">${n} interested · demand <b>${lvl(n)}</b></span><br><span class="tag">${cl?(cl.by===u.email?'Organized by you':'Claimed by another agency'):'Open to claim'}</span></div></div>${cl?'':'<button class="btn" style="margin-top:8px">Claim to organize</button>'}`),b=c.querySelector('button');if(b)b.onclick=()=>claimForm(e.id);m.append(c)})}
+function claimForm(id){const e=findIt(id),c=AG[esc(state.user.name)]||['',''];mdl(`<h2>Organize: ${e.t}</h2><p class="mut">${evCount(e)} travellers are interested. Add the details to claim this event.</p>${fld('c_d','Date and time','datetime-local')}${fld('c_p','Price per person (USD)','number',e.est)}${fld('c_c','Capacity','number',12)}${fld('c_ph','Contact phone','tel',c[0])}${fld('c_tg','Telegram','',c[1]==='—'?'':c[1])}<p class="err" id="c_e"></p><div class="row"><button class="btn" onclick="claimGo('${id}')">Claim event</button><button class="btn alt" onclick="mdl()">Cancel</button></div>`)}
+function claimGo(id){const g=i=>q('#'+i).value.trim(),p=parseFloat(g('c_p')),c=+g('c_c');if(!g('c_d')||!(p>0)||!(c>0)||!g('c_ph'))return q('#c_e').textContent='Fill in date, price, capacity and phone.';
+ EST=store.get('est',{});if((EST[id]||{}).claim){mdl();toast('Another agency claimed this event first');applyClaims();return render()}
+ const me=esc(state.user.name);evS(id).claim={by:state.user.email,name:me,date:g('c_d'),price:p,cap:c};AG[me]=[g('c_ph'),g('c_tg')||'—'];saveE();persist();applyClaims();mdl();toast('You were first. This event is yours to organize.');render()}
+
+/* ---- host mode ---- */
+function hostForm(){const u=state.user,h=myHost()||{},C=['Uzbekistan','Kazakhstan','Kyrgyzstan','Tajikistan','Turkmenistan','Azerbaijan','Georgia','Armenia','Türkiye','China','Other'],FAC=['Wi-Fi','Air conditioning','Heating','Private bathroom','Shared bathroom','Hot water','Breakfast','Kitchen access','Laundry','Parking'],REQ=['No smoking','No pets','ID required','Quiet hours after 22:00','Follow house rules','Minimum 2 nights'];HP=(h.photos||[]).slice();
+ const cb=(n,a,s)=>a.map(x=>`<label style="display:inline-flex;gap:6px;align-items:center;margin:0 10px 6px 0;font-weight:500"><input type="checkbox" name="${n}" value="${x}" ${(s||[]).includes(x)?'checked':''}> ${x}</label>`).join('');
+ mdl(`<h2>${h.id?'Edit host profile':'Become a Host'}</h2><p class="mut">Tell us about your place and how you like to host. You can change your answers at any time.</p><h3>1. Location and room</h3><label for="hf_co">Country</label><select id="hf_co">${C.map(c=>`<option ${(h.country||u.country)===c?'selected':''}>${c}</option>`).join('')}</select>${fld('hf_ci','City','',h.city)}<label for="hf_ty">Room type</label><select id="hf_ty">${Object.entries(RTY).map(([k,v])=>`<option value="${k}" ${h.type===k?'selected':''}>${v}</option>`).join('')}</select><label for="hf_ds">Describe the room</label><textarea id="hf_ds" rows="2">${esc(h.desc||'')}</textarea><label for="hf_cd">Condition of the room</label><select id="hf_cd">${['Newly renovated','Good condition','Simple but clean'].map(x=>`<option ${h.cond===x?'selected':''}>${x}</option>`).join('')}</select>
+<h3>2. Photos (1 to 5)</h3><input type="file" accept="image/*" multiple onchange="hostPh(this)"><div id="hp" class="row"></div><h3>3. Facilities</h3>${cb('fac',FAC,h.fac)}<h3>4. Hosting requirements</h3>${cb('req',REQ,h.reqs)}${fld('hf_rq','Anything else guests should know','',h.reqText)}${fld('hf_mx','Maximum guests','number',h.max||2)}
+<h3>5. Price</h3><label style="display:inline-flex;gap:6px;align-items:center;font-weight:500"><input type="radio" name="fee" value="free" ${!h.price?'checked':''}> Free</label> <label style="display:inline-flex;gap:6px;align-items:center;font-weight:500;margin-left:12px"><input type="radio" name="fee" value="paid" ${h.price?'checked':''}> Small fee</label>${fld('hf_pr','Fee per night (USD, up to 50)','number',h.price||'')}
+<h3>6. What you offer</h3>${cb('off',Object.values(OFT),(h.tags||[]).map(c=>OFT[c]))}${fld('hf_of','Describe your offer (for example city tour, homemade breakfast)','',h.offer)}<h3>7. Availability</h3>${cb('mon',MN,(h.months||[]).map(i=>MN[i]))}${fld('hf_ln','Languages you speak','',h.langs)}<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="hf_ok"> I confirm the information is accurate</label><p class="err" id="hf_er" role="alert"></p><div class="row"><button class="btn" onclick="hostSave()">Save and start hosting</button><button class="btn alt" onclick="mdl()">Cancel</button></div>`);hpDraw()}
+function hpDraw(){const d=q('#hp');if(d)d.innerHTML=HP.map((s,i)=>`<div style="position:relative"><img src="${s}" style="width:84px;height:84px;object-fit:cover;border-radius:10px" alt="Room photo ${i+1}"><button class="chip" style="position:absolute;top:2px;right:2px;padding:0 7px" aria-label="Remove photo" onclick="HP.splice(${i},1);hpDraw()">×</button></div>`).join('')}
+function hostPh(el){[...el.files].slice(0,5-HP.length).forEach(f=>shrink(f,d=>{if(HP.length<5){HP.push(d);hpDraw()}}))}
+function hostSave(){const u=state.user,g=i=>q('#'+i).value.trim(),ck=n=>[...document.querySelectorAll(`#mdl [name=${n}]:checked`)].map(x=>x.value),paid=document.querySelector('#mdl [name=fee]:checked').value==='paid',pr=parseFloat(g('hf_pr'))||0;let e='';
+ if(!g('hf_ci'))e='Enter your city.';else if(!HP.length)e='Add at least one photo of the room.';else if(paid&&!(pr>0&&pr<=50))e='A small fee must be between $1 and $50 per night.';else if(!ck('mon').length)e='Choose at least one month of availability.';else if(!q('#hf_ok').checked)e='Please confirm that the information is accurate.';
+ if(e)return q('#hf_er').textContent=e;const old=myHost()||{},mon=ck('mon'),h={...old,id:old.id||'hu_'+u.id,ownerId:u.id,active:old.active!==false,name:u.name,country:g('hf_co'),city:g('hf_ci'),type:g('hf_ty'),room:RTY[g('hf_ty')],desc:g('hf_ds'),cond:g('hf_cd'),photos:HP.slice(),fac:ck('fac'),reqs:ck('req'),reqText:g('hf_rq'),max:+g('hf_mx')||2,price:paid?pr:0,priceNote:paid?'$'+pr+'/night':'Free',tags:Object.entries(OFT).filter(([k,v])=>ck('off').includes(v)).map(x=>x[0]),offer:g('hf_of')||ck('off').join(', ')||'Local hospitality',months:mon.map(x=>MN.indexOf(x)),avail:mon.length===12?'All year':mon.join(', '),langs:g('hf_ln'),a:'craft',n:3};
+ h.up=h.photos[0];HOSTU=HOSTU.filter(x=>x.id!==h.id);HOSTU.unshift(h);persistH();u.mode='host';saveUser();mdl();toast('Host profile saved');go('host')}
+function hostPanel(m){const u=state.user,h=myHost();m.append($('h1','','Hosting'));
+ if(!h){const c=$('div','panel','<h2>Become a Host</h2><p>Share a room and a little of your local culture with travellers, for free or for a small fee.</p><button class="btn">Start the host questionnaire</button>');c.querySelector('button').onclick=hostForm;m.append(c);return}
+ const my=RQ.filter(r=>r.hostId===h.id),g=$('div','grid');[['Requests',my.length],['Pending',my.filter(r=>r.status==='pending').length],['Accepted',my.filter(r=>r.status==='accepted').length]].forEach(([a,b])=>g.append($('div','panel',`<span class="mut">${a}</span><h2>${b}</h2>`)));m.append(g);
+ const c=$('div','panel',`<div style="${bgOf(h)};height:160px;border-radius:14px;margin-bottom:8px"></div><b>${esc(h.room)} in ${esc(h.city)}, ${esc(h.country)}</b><br><span class="mut">${esc(h.priceNote)} · ${esc(h.avail)}</span><div class="row"><button class="btn alt" id="he">Edit profile</button><button class="chip" id="ha" aria-pressed="${h.active}">${h.active?'Visible in Explore':'Hidden from Explore'}</button></div>`);c.querySelector('#he').onclick=hostForm;c.querySelector('#ha').onclick=()=>{h.active=!h.active;persistH();render()};m.append(c,$('h2','','Stay requests'));
+ if(!my.length)m.append($('p','mut','No requests yet.'));my.forEach(r=>{const d=$('div','panel',`<b>${esc(r.name)}</b> · ${esc(r.date)} · ${r.nights} night(s) · ${r.guests} guest(s)<br><span class="mut">${esc(r.msg||'No message')}</span><br>${r.status==='pending'?'<div class="row"><button class="btn">Accept</button><button class="btn alt">Decline</button></div>':`<span class="tag">${r.status}</span>`}`);const b=d.querySelectorAll('button');if(b.length){b[0].onclick=()=>{r.status='accepted';store.set('rq',RQ);render()};b[1].onclick=()=>{r.status='declined';store.set('rq',RQ);render()}}m.append(d)})}
+
+/* ---- profile ---- */
+profile=function(m){const u=state.user,h=myHost();m.append($('h1','','Profile'));
+ const c=$('div','panel',`<h2>${esc(u.name)} <span class="tag">${u.role==='Traveller'?(u.mode==='host'?'Host mode':'Traveller'):u.role}</span></h2><p class="mut">${esc(u.email)} · ${esc(u.country||'Country not set')} (visible only to you)</p>${u.role==='Traveller'?`<div class="seg"><button aria-pressed="${u.mode!=='host'}" data-m="traveller">Traveller</button><button aria-pressed="${u.mode==='host'}" data-m="host">Host</button></div><div class="row"><button class="btn alt" id="bh">${h?'Edit host profile':'Become a Host'}</button></div>`:''}<div class="row"><button class="btn alt" id="out">Log out</button></div>`);
+ c.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));const bh=c.querySelector('#bh');if(bh)bh.onclick=hostForm;c.querySelector('#out').onclick=logout;m.append(c);myStuff(m);
+ const rq=RQ.filter(r=>r.from===u.email);m.append($('h2','','My stay requests'));if(!rq.length)m.append($('p','mut','No stay requests yet. Find a host in Explore.'));rq.forEach(r=>m.append($('div','panel',`<b>${esc(r.hostName)}</b> · ${esc(r.date)} · ${r.nights} night(s)<br><span class="tag">${r.status}</span>`)));
+ const em=EVS.filter(e=>evS(e.id).int.includes(u.email));m.append($('h2','','Events I’m interested in'));if(!em.length)m.append($('p','mut','Tap “I’m interested” on any event.'));em.forEach(e=>{const cl=(EST[e.id]||{}).claim,d=$('div','panel',`<b>${e.t}</b><br><span class="tag">${cl?'Organized · '+esc(fdate(cl.date)):'Gathering interest'}</span> ${cl?'<button class="chip">Book now</button>':''}`),b=d.querySelector('button');if(b)b.onclick=()=>checkout(e.id);m.append(d)})};
+if(!state.user&&UDB.length)AUTHTAB=AUTHTAB||'login';
+/* first render happens in js/dashboard.js, after every layer has loaded */
+</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/online.js"></script>
+<script src="media/videos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/map.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/stays.js"></script>
+<script src="js/market.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/nav.js"></script>
+<script src="i18n.js"></script></body></html>
