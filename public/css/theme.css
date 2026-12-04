@@ -387,3 +387,33 @@ button.item-card:focus-visible { outline: 3px solid var(--saffron); outline-offs
 .admin-table td { padding: .8rem 1rem; vertical-align: middle; }
 .map-chip.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
 .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pom); }
+
+/* ---------- password eye button ---------- */
+.pw-field { position: relative; }
+.pw-field .form-control { padding-right: 3rem; }
+.pw-field .form-control.is-invalid, .was-validated .pw-field .form-control:invalid,
+.was-validated .pw-field .form-control:valid { background-position: right 2.6rem center; padding-right: 4.6rem; }
+.pw-toggle { position: absolute; top: 0; right: 0; height: calc(1.5em + 1.2rem + 2px); width: 2.8rem;
+  display: grid; place-items: center; border: 0; background: none; color: var(--mut); border-radius: 0 14px 14px 0; }
+.pw-toggle:hover { color: var(--emerald); }
+
+/* ---------- checkout: card type, contacts, next steps ---------- */
+.card-field { position: relative; }
+.card-field .form-control { padding-right: 7.5rem; letter-spacing: .04em; }
+.card-brand { position: absolute; right: .6rem; top: calc((1.5em + 1.2rem + 2px) / 2); transform: translateY(-50%);
+  padding: .2rem .55rem; border-radius: 6px; font-weight: 700; font-size: .78rem; letter-spacing: .03em; color: #fff; pointer-events: none; }
+.card-brand:empty { display: none; }
+.card-brand[data-brand="visa"] { background: #1A1F71; }
+.card-brand[data-brand="mastercard"] { background: #EB001B; }
+.card-brand[data-brand="uzcard"] { background: #1D6FB8; }
+.card-brand[data-brand="humo"] { background: #0F8A4B; }
+.card-brand[data-brand="unionpay"] { background: #D7181F; }
+.card-brand[data-brand="mir"] { background: #0F754E; }
+.card-brand[data-brand="amex"] { background: #2E77BC; }
+.card-brand[data-brand="jcb"] { background: #0E4C96; }
+.card-brand[data-brand="discover"] { background: #E86F23; }
+.next-steps { padding-left: 1.2rem; margin: 0; }
+.next-steps li { margin-bottom: .6rem; }
+.contact-card { background: #F4EEE2; border-radius: 18px; padding: 1.1rem 1.2rem; }
+.contact-card li { display: flex; gap: .6rem; align-items: baseline; margin-bottom: .35rem; word-break: break-word; }
+.card-field .form-control.is-valid, .card-field .form-control.is-invalid, .was-validated .card-field .form-control:valid, .was-validated .card-field .form-control:invalid { background-image: none; padding-right: 7.5rem; }

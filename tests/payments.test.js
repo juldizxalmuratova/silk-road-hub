@@ -37,6 +37,18 @@ describe('Bookings and simulated payments', () => {
     expect(res.status).toBe(400);
   });
 
+  test('repeated or sequential digits and unknown card types are rejected (400)', async () => {
+    for (const number of ['4444 4444 4444 4444', '1234 5678 9012 3456', '7000 0000 0000 0000']) {
+      const res = await traveller.post('/api/payments')
+        .send({ targetType: 'booking', targetId: booking.id, ...card(number) });
+      expect(res.status).toBe(400);
+    }
+  });
+
+  test('contact details are hidden before payment (409)', async () => {
+    await traveller.get(`/api/payments/contact?targetType=booking&targetId=${booking.id}`).expect(409);
+  });
+
   test('the decline test card gives 402 and the booking stays pending', async () => {
     const res = await traveller.post('/api/payments')
       .send({ targetType: 'booking', targetId: booking.id, ...card('4000 0000 0000 0002') });
@@ -57,9 +69,20 @@ describe('Bookings and simulated payments', () => {
       .send({ targetType: 'booking', targetId: booking.id, ...card('4242 4242 4242 4242') });
     expect(res.status).toBe(201);
     expect(res.body.payment.cardLast4).toBe('4242');
+    expect(res.body.payment.cardBrand).toBe('Visa');
+    expect(res.body.contact.kind).toBe('agency');
+    expect(res.body.contact.email).toMatch(/@/);
     expect(res.body.payment.amountUsd).toBe(booking.totalUsd);
     const { rows } = await db.query('SELECT status FROM bookings WHERE id = $1', [booking.id]);
     expect(rows[0].status).toBe('paid');
+  });
+
+  test('after payment only the owner can see the agency contacts', async () => {
+    const res = await traveller.get(`/api/payments/contact?targetType=booking&targetId=${booking.id}`).expect(200);
+    expect(res.body.contact.name).toBeTruthy();
+    expect(res.body.payment.cardLast4).toBe('4242');
+    const stranger = (await newTraveller()).agent;
+    await stranger.get(`/api/payments/contact?targetType=booking&targetId=${booking.id}`).expect(403);
   });
 
   test('a paid booking cannot be paid again or cancelled (409)', async () => {

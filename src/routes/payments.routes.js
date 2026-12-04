@@ -1,5 +1,5 @@
 const express = require('express');
-const { body } = require('express-validator');
+const { body, query } = require('express-validator');
 const validate = require('../middleware/validate');
 const requireAuth = require('../middleware/auth');
 const payments = require('../controllers/payments.controller');
@@ -18,5 +18,10 @@ const payRules = [
 
 router.post('/', requireAuth, payRules, validate, payments.pay);
 router.get('/mine', requireAuth, payments.listMyPayments);
+// Provider contact + next steps, only for the traveller who paid
+router.get('/contact', requireAuth, [
+  query('targetType').isIn(payments.TARGET_TYPES).withMessage('Unknown item type'),
+  query('targetId').isInt({ min: 1 }).withMessage('Invalid item id'),
+], validate, payments.getContact);
 
 module.exports = router;

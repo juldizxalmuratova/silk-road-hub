@@ -20,6 +20,9 @@ function rowCard({ img, title, href, meta, status, extra = '', actions = '' }) {
   </div>`;
 }
 
+// After payment: link to the provider's contact details and next steps (shown on the checkout page)
+const contactLink = (type, id) => `<a class="btn btn-sm btn-outline-primary" href="/checkout.html?type=${type}&id=${id}">📞 Contacts &amp; next steps</a>`;
+
 const empty = (text, href, label) => `<div class="empty"><p>${text}</p><a class="btn btn-primary" href="${href}">${label}</a></div>`;
 
 function toursPane(bookings) {
@@ -30,6 +33,7 @@ function toursPane(bookings) {
       b.status === 'pending' ? `<a class="btn btn-sm btn-gold" href="/checkout.html?type=booking&id=${b.id}">Pay ${money(b.totalUsd)}</a>` : '',
       b.status === 'pending' ? `<button class="btn btn-sm btn-outline-danger" data-cancel="${b.id}">Cancel</button>` : '',
       canReview ? `<button class="btn btn-sm btn-primary" data-review="${b.id}" data-title="${esc(b.tour.title)}">Write a review</button>` : '',
+      ['paid', 'completed'].includes(b.status) ? contactLink('booking', b.id) : '',
       b.review ? `<span class="small">${stars(b.review.rating)}</span>` : '',
     ].join('');
     return rowCard({
@@ -45,6 +49,7 @@ function staysPane(requests) {
     const needsPay = r.status === 'accepted' && r.totalUsd > 0 && !r.isPaid;
     const actions = [
       needsPay ? `<a class="btn btn-sm btn-gold" href="/checkout.html?type=stay_request&id=${r.id}">Pay ${money(r.totalUsd)}</a>` : '',
+      r.status === 'accepted' && (r.isPaid || r.totalUsd === 0) ? contactLink('stay_request', r.id) : '',
       ['pending', 'accepted'].includes(r.status) ? `<button class="btn btn-sm btn-outline-danger" data-cancel-stay="${r.id}">Cancel</button>` : '',
     ].join('');
     return rowCard({
@@ -63,7 +68,8 @@ function eventsPane(bookings) {
     meta: `${new Date(b.event.startsAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · ${esc(b.event.city)} · ${b.tickets} ticket${b.tickets > 1 ? 's' : ''} · ${money(b.totalUsd)}`,
     actions: b.status === 'pending'
       ? `<a class="btn btn-sm btn-gold" href="/checkout.html?type=event_booking&id=${b.id}">Pay ${money(b.totalUsd)}</a>
-         <button class="btn btn-sm btn-outline-danger" data-cancel-event="${b.id}">Cancel</button>` : '',
+         <button class="btn btn-sm btn-outline-danger" data-cancel-event="${b.id}">Cancel</button>`
+      : b.status === 'paid' ? contactLink('event_booking', b.id) : '',
   })).join('');
 }
 
@@ -74,7 +80,8 @@ function ordersPane(orders) {
     meta: `${o.items.map((i) => `${i.quantity} × ${esc(i.title)}`).join(', ')} · ${money(o.totalUsd)} · ${o.deliveryMethod === 'hotel' ? 'Hotel delivery' : 'Pick up'}`,
     actions: o.status === 'pending'
       ? `<a class="btn btn-sm btn-gold" href="/checkout.html?type=order&id=${o.id}">Pay ${money(o.totalUsd)}</a>
-         <button class="btn btn-sm btn-outline-danger" data-cancel-order="${o.id}">Cancel</button>` : '',
+         <button class="btn btn-sm btn-outline-danger" data-cancel-order="${o.id}">Cancel</button>`
+      : ['paid', 'ready', 'completed'].includes(o.status) ? contactLink('order', o.id) : '',
   })).join('');
 }
 
