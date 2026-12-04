@@ -13,6 +13,7 @@ const reviewRoutes = require('./routes/reviews.routes');
 const destinationRoutes = require('./routes/destinations.routes');
 const eventRoutes = require('./routes/events.routes');
 const { productRouter, orderRouter } = require('./routes/market.routes');
+const adminRoutes = require('./routes/admin.routes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -70,6 +71,7 @@ app.use('/api/destinations', destinationRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/products', productRouter);
 app.use('/api/orders', orderRouter);
+app.use('/api/admin', adminRoutes);
 
 // Unknown API routes -> JSON 404 (instead of an HTML page)
 app.use('/api', (req, res) => {

@@ -371,3 +371,19 @@ button.item-card { cursor: pointer; font: inherit; }
 button.item-card:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
 .cart-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
 .map-chips.justify-content-start { justify-content: flex-start; }
+
+/* ---------- admin panel ---------- */
+.revenue-tile { display: flex; flex-direction: column; gap: .25rem; }
+.revenue-tile b { font: 700 2.2rem 'Playfair Display', serif; color: var(--emerald); }
+.rev-row { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 12px; margin-bottom: 10px; }
+.rev-label { font-weight: 600; font-size: .9rem; }
+.rev-track { height: 12px; background: #F1ECE1; border-radius: 99px; overflow: hidden; }
+.rev-fill { display: block; height: 100%; width: var(--w, 0%); border-radius: 99px;
+  background: linear-gradient(90deg, var(--emerald), var(--saffron)); transition: width .8s var(--ease); }
+.rev-value { font-weight: 600; font-size: .9rem; min-width: 90px; text-align: right; }
+.partner-icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; background: #F4EEE2; flex-shrink: 0; }
+.admin-table { --bs-table-bg: transparent; }
+.admin-table th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); font-weight: 600; padding: .9rem 1rem; }
+.admin-table td { padding: .8rem 1rem; vertical-align: middle; }
+.map-chip.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pom); }
