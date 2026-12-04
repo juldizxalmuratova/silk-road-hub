@@ -28,11 +28,18 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "jest": "^30.5.2",
+    "jest": "^29.7.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2"
   },
   "allowScripts": {
     "bcrypt@6.0.0": true
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "testTimeout": 30000
   }
 }
