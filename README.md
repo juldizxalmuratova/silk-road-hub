@@ -109,7 +109,7 @@ npx jest --verbose
 ```
 The tests create users, bookings and payments, so they run against `TEST_DATABASE_URL`. If that variable is missing, or points at the same database as `DATABASE_URL`, `tests/setup.js` stops before any test runs.
 
-![43 API tests passing](docs/screenshots/30-tests-passed.jpg)
+![43 API tests passing](docs/screenshots/tests-passed.png)
 
 ## Deployment (Render + Neon)
 
