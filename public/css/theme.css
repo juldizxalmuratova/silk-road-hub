@@ -341,3 +341,25 @@ body.home .site-footer { margin-top: 0; }
 @keyframes pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(3.2); opacity: 0; } }
 @keyframes pop { from { opacity: 0; scale: .95; } to { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .silk-map .route { stroke-dashoffset: 0; } .silk-map .camel { display: none; } }
+
+/* ---------- checkout and dashboards ---------- */
+.checkout-img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; }
+.dash-tabs .nav-link { border-radius: 99px; color: var(--tx); font-weight: 600; }
+.dash-tabs .nav-link.active { background: var(--emerald); color: #fff; }
+.dash-tabs .nav-link .badge { background: color-mix(in srgb, var(--emerald) 15%, transparent); color: var(--green); }
+.dash-tabs .nav-link.active .badge { background: #ffffff33; color: #fff; }
+.row-card { display: flex; gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: .8rem; box-shadow: var(--sh); margin-bottom: .8rem; }
+.row-card img { width: 96px; height: 76px; object-fit: cover; border-radius: 12px; flex: none; }
+.row-card .grow { flex: 1; min-width: 0; }
+.row-card h3 { font-size: 1.05rem; margin: 0 0 .2rem; }
+.row-card .actions { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+.host-reply { background: color-mix(in srgb, var(--saffron) 14%, transparent); border-radius: 12px; padding: .4rem .7rem; font-size: .9rem; margin-top: .4rem; }
+.stat-tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.2rem; box-shadow: var(--sh); }
+.stat-tile b { display: block; font: 700 1.8rem 'Playfair Display', serif; }
+.stat-tile span { color: var(--mut); font-size: .85rem; }
+.rating-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .2rem; }
+.rating-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rating-input label { font-size: 2rem; color: #D8CDB8; cursor: pointer; transition: color .15s, transform .15s; }
+.rating-input label:hover, .rating-input label:hover ~ label, .rating-input input:checked ~ label { color: #E39B1F; }
+.rating-input input:focus-visible + label { outline: 3px solid var(--saffron); border-radius: 6px; }
+@media (max-width: 575px) { .row-card { flex-wrap: wrap; } .row-card .actions { width: 100%; justify-content: flex-start; } }

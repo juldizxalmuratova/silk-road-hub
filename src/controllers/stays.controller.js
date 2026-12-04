@@ -42,6 +42,7 @@ function toRequest(row) {
     hostReply: row.host_reply,
     // the total is calculated, not stored: nights x price (0 for free stays)
     totalUsd: Number(row.price_per_night) * row.nights,
+    isPaid: row.is_paid,
     stay: { id: row.homestay_id, title: row.stay_title, city: row.city, imageUrl: row.image_url },
     traveller: row.traveller_name ? { id: row.traveller_id, name: row.traveller_name } : undefined,
     host: row.host_name ? { id: row.host_id, name: row.host_name } : undefined,
@@ -168,7 +169,8 @@ const REQUEST_SELECT = `
   SELECT r.id, r.status, r.arrival_date, r.nights, r.guests, r.message, r.host_reply, r.created_at,
          r.homestay_id, h.title AS stay_title, h.city, h.image_url, h.price_per_night,
          r.traveller_id, t.full_name AS traveller_name,
-         h.host_id, hu.full_name AS host_name
+         h.host_id, hu.full_name AS host_name,
+         EXISTS (SELECT 1 FROM payments p WHERE p.stay_request_id = r.id AND p.status = 'succeeded') AS is_paid
   FROM stay_requests r
   JOIN homestays h ON h.id = r.homestay_id
   JOIN users t  ON t.id  = r.traveller_id
