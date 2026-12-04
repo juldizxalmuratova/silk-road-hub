@@ -1,1 +1,102 @@
-<!-- TODO (Step 5): agency page. Bootstrap 5 + css/theme.css. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency panel | Silk Road Hub</title>
+  <meta name="description" content="Manage your tours and bookings.">
+  <link rel="icon" href="/img/app/icon-192.png">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+      <div><h1 class="mb-1">Agency panel</h1><p class="text-muted-2 mb-0">Publish tours, follow bookings and confirm finished trips.</p></div>
+      <button class="btn btn-primary" id="new-tour" type="button">+ New tour</button>
+    </div>
+    <div class="alert d-none" id="agency-status" role="status"></div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-tile"><b id="stat-tours">0</b><span>Tours</span></div></div>
+      <div class="col-6 col-md-3"><div class="stat-tile"><b id="stat-published">0</b><span>Published</span></div></div>
+      <div class="col-6 col-md-3"><div class="stat-tile"><b id="stat-bookings">0</b><span>Bookings</span></div></div>
+      <div class="col-6 col-md-3"><div class="stat-tile"><b id="stat-revenue">$0</b><span>Paid revenue</span></div></div>
+    </div>
+    <ul class="nav nav-pills dash-tabs gap-2 mb-3" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-tours" type="button" role="tab">My tours <span class="badge rounded-pill" id="count-tours">0</span></button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-bookings" type="button" role="tab">Bookings <span class="badge rounded-pill" id="count-bookings">0</span></button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-events" type="button" role="tab">Events</button></li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="pane-tours" role="tabpanel"><div id="pane-tours-list"><div class="skeleton"></div></div></div>
+      <div class="tab-pane fade" id="pane-bookings" role="tabpanel"></div>
+      <div class="tab-pane fade" id="pane-events" role="tabpanel"><div id="pane-events-list" class="empty">Events are managed here once the events module is added.</div></div>
+    </div>
+
+    <div class="modal fade" id="tour-modal" tabindex="-1" aria-labelledby="tour-heading" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+        <form id="tour-form" novalidate>
+          <div class="modal-header"><h2 class="modal-title h5" id="tour-heading">New tour</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="alert alert-danger d-none form-alert" role="alert"></div>
+            <input type="hidden" name="id">
+            <div class="row g-3">
+              <div class="col-md-8"><label class="form-label" for="title">Title</label>
+                <input class="form-control" id="title" name="title" minlength="3" maxlength="200" required>
+                <div class="invalid-feedback">3-200 characters.</div></div>
+              <div class="col-md-4"><label class="form-label" for="country">Country</label>
+                <input class="form-control" id="country" name="country" minlength="2" maxlength="100" required list="country-list">
+                <datalist id="country-list"><option value="Uzbekistan"><option value="Kazakhstan"><option value="Kyrgyzstan"><option value="Tajikistan"><option value="Turkmenistan"><option value="China"><option value="Azerbaijan"><option value="Georgia"><option value="Armenia"><option value="Türkiye"></datalist>
+                <div class="invalid-feedback">Enter a country.</div></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="days">Days</label>
+                <input class="form-control" type="number" id="days" name="days" min="1" max="90" required>
+                <div class="invalid-feedback">1-90.</div></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="priceUsd">Price per person (USD)</label>
+                <input class="form-control" type="number" id="priceUsd" name="priceUsd" min="1" step="0.01" required>
+                <div class="invalid-feedback">Greater than 0.</div></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="climate">Climate</label>
+                <select class="form-select" id="climate" name="climate"><option value="moderate">Moderate</option><option value="warm">Warm</option><option value="cold">Cold</option></select></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="familyPolicy">Suits</label>
+                <select class="form-select" id="familyPolicy" name="familyPolicy"><option value="both">Everyone</option><option value="family">Families</option><option value="adults">Adults only</option></select></div>
+              <div class="col-12"><fieldset><legend class="form-label fs-6">Best seasons</legend>
+                <div class="d-flex gap-3 flex-wrap">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="season-spring" name="season-spring"><label class="form-check-label" for="season-spring">🌸 Spring</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="season-summer" name="season-summer"><label class="form-check-label" for="season-summer">☀️ Summer</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="season-autumn" name="season-autumn"><label class="form-check-label" for="season-autumn">🍂 Autumn</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="season-winter" name="season-winter"><label class="form-check-label" for="season-winter">❄️ Winter</label></div>
+                </div></fieldset></div>
+              <div class="col-12"><label class="form-label" for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="4" maxlength="2000"></textarea></div>
+              <div class="col-md-8"><label class="form-label" for="imageUrl">Image</label>
+                <input class="form-control" id="imageUrl" name="imageUrl" list="tour-images" maxlength="500" pattern="(/|https://).*" placeholder="/img/tour-01.jpg or https://...">
+                <datalist id="tour-images"><option value="/img/old-block.jpg"><option value="/img/old-buk.jpg"><option value="/img/old-carpet.jpg"><option value="/img/old-chim.jpg"><option value="/img/old-doppi.jpg"><option value="/img/old-hike.jpg"><option value="/img/old-ikat.jpg"><option value="/img/old-khiva.jpg"><option value="/img/old-non.jpg"><option value="/img/old-nukus.jpg"><option value="/img/old-plates.jpg"><option value="/img/old-plov.jpg"><option value="/img/old-rahl.jpg"><option value="/img/old-reg.jpg"><option value="/img/old-shah.jpg"><option value="/img/old-sum.jpg"><option value="/img/old-tash.jpg"><option value="/img/old-vase.jpg"><option value="/img/old-wood.jpg"><option value="/img/old-zip.jpg"><option value="/img/tour-01.jpg"><option value="/img/tour-02.jpg"><option value="/img/tour-03.jpg"><option value="/img/tour-04.jpg"><option value="/img/tour-05.jpg"><option value="/img/tour-06.jpg"><option value="/img/tour-07.jpg"><option value="/img/tour-08.jpg"><option value="/img/tour-09.jpg"><option value="/img/tour-10.jpg"><option value="/img/tour-11.jpg"><option value="/img/tour-12.jpg"><option value="/img/tour-13.jpg"><option value="/img/tour-14.jpg"><option value="/img/tour-15.jpg"><option value="/img/tour-16.jpg"><option value="/img/tour-17.jpg"><option value="/img/tour-18.jpg"><option value="/img/tour-19.jpg"><option value="/img/tour-20.jpg"><option value="/img/tour-21.jpg"><option value="/img/tour-22.jpg"><option value="/img/tour-aral.jpg"><option value="/img/tour-fortress.jpg"><option value="/img/tour-halong.jpg"></datalist>
+                <div class="form-text">Pick one of the site images or paste an https link.</div>
+                <div class="invalid-feedback">Must start with / or https://</div></div>
+              <div class="col-md-4"><img id="image-preview" class="checkout-img" src="/img/soon.svg" alt="Image preview"></div>
+              <div class="col-12"><div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="isPublished" name="isPublished">
+                <label class="form-check-label" for="isPublished">Published (visible to travellers)</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save tour</button></div>
+        </form>
+      </div></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/agency.js"></script>
+  <script src="/js/motion.js"></script>
+</body>
+</html>
