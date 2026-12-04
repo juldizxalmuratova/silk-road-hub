@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Craft market | Silk Road Hub</title>
+  <meta name="description" content="Suzani, ceramics, silk and spices straight from Silk Road makers.">
+  <link rel="icon" href="/img/app/icon-192.png">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="container py-4">
+
+    <section class="banner mb-4">
+      <video autoplay muted loop playsinline poster="/media/ceramics-1.jpg" aria-hidden="true"><source src="/media/ceramics-1.mp4" type="video/mp4"></video>
+      <div class="banner-text"><h1>Craft market</h1><p class="mb-0">Hand-painted ceramics, suzani, ikat silk and spices, sold by the people who make them.</p></div>
+    </section>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div class="map-chips justify-content-start m-0" id="cat-chips" aria-label="Categories"></div>
+      <button class="btn btn-gold" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart-panel" aria-controls="cart-panel">🧺 Cart <span class="badge text-bg-light" id="cart-count">0</span></button>
+    </div>
+    <form id="filters" class="panel mb-4" role="search" aria-label="Search crafts">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6"><label class="form-label" for="q">Search</label><input class="form-control" id="q" name="q" maxlength="100" placeholder="Suzani, plate, saffron..."></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="sort">Sort</label>
+          <select class="form-select" id="sort" name="sort"><option value="newest">Newest</option><option value="price_asc">Cheapest</option><option value="price_desc">Most expensive</option></select></div>
+        <div class="col-6 col-md-2"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="inStock" name="inStock"><label class="form-check-label" for="inStock">In stock</label></div></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+      </div>
+    </form>
+    <p class="text-muted-2" id="count" aria-live="polite"></p>
+    <div class="row g-4" id="results"></div>
+
+    <div class="modal fade" id="quick-modal" tabindex="-1" aria-labelledby="quick-title" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header border-0 pb-0"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="quick-body"></div>
+      </div></div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cart-panel" aria-labelledby="cart-heading">
+      <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="cart-heading">Your cart</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cart-lines" class="flex-grow-1"></div>
+        <form id="order-form" novalidate class="border-top pt-3">
+          <div class="alert alert-danger d-none form-alert" role="alert"></div>
+          <fieldset class="mb-2"><legend class="form-label fs-6">Delivery</legend>
+            <div class="form-check"><input class="form-check-input" type="radio" name="deliveryMethod" id="dm-hotel" value="hotel" checked><label class="form-check-label" for="dm-hotel">Deliver to my hotel</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="deliveryMethod" id="dm-pickup" value="pickup"><label class="form-check-label" for="dm-pickup">I will pick it up at the shop</label></div>
+          </fieldset>
+          <label class="form-label" for="deliveryNote">Hotel name or note</label>
+          <input class="form-control mb-3" id="deliveryNote" name="deliveryNote" maxlength="500">
+          <div class="d-flex justify-content-between mb-3"><span>Total</span><strong id="cart-total">$0</strong></div>
+          <button class="btn btn-gold w-100" type="submit" id="order-btn">Place order and pay</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/market.js"></script>
+  <script src="/js/motion.js"></script>
+</body>
+</html>

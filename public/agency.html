@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agency panel | Silk Road Hub</title>
-  <meta name="description" content="Manage your tours and bookings.">
+  <meta name="description" content="Manage your tours, events and bookings.">
   <link rel="icon" href="/img/app/icon-192.png">
   <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
     <div class="tab-content">
       <div class="tab-pane fade show active" id="pane-tours" role="tabpanel"><div id="pane-tours-list"><div class="skeleton"></div></div></div>
       <div class="tab-pane fade" id="pane-bookings" role="tabpanel"></div>
-      <div class="tab-pane fade" id="pane-events" role="tabpanel"><div id="pane-events-list" class="empty">Events are managed here once the events module is added.</div></div>
+      <div class="tab-pane fade" id="pane-events" role="tabpanel"><div id="pane-events-list"><div class="skeleton"></div></div></div>
     </div>
 
     <div class="modal fade" id="tour-modal" tabindex="-1" aria-labelledby="tour-heading" aria-hidden="true">
@@ -91,12 +91,42 @@
         </form>
       </div></div>
     </div>
+    <div class="modal fade" id="event-modal" tabindex="-1" aria-labelledby="event-heading" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+        <form id="event-form" novalidate>
+          <div class="modal-header"><h2 class="modal-title h5" id="event-heading">New event</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="alert alert-danger d-none form-alert" role="alert"></div>
+            <input type="hidden" name="id">
+            <div class="row g-3">
+              <div class="col-md-8"><label class="form-label" for="ev-title">Title</label><input class="form-control" id="ev-title" name="title" minlength="3" maxlength="200" required><div class="invalid-feedback">3-200 characters.</div></div>
+              <div class="col-md-4"><label class="form-label" for="ev-category">Category</label>
+                <select class="form-select" id="ev-category" name="category"><option>Food</option><option>Craft</option><option>Culture</option><option>Festival</option><option>Adventure</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="ev-city">City</label><input class="form-control" id="ev-city" name="city" minlength="2" maxlength="100" required><div class="invalid-feedback">Enter a city.</div></div>
+              <div class="col-md-6"><label class="form-label" for="ev-startsAt">Starts</label><input class="form-control" type="datetime-local" id="ev-startsAt" name="startsAt" required><div class="invalid-feedback">Choose a date and time.</div></div>
+              <div class="col-4"><label class="form-label" for="ev-hours">Hours</label><input class="form-control" type="number" id="ev-hours" name="hours" min="0.5" max="72" step="0.5" required></div>
+              <div class="col-4"><label class="form-label" for="ev-price">Price (USD)</label><input class="form-control" type="number" id="ev-price" name="priceUsd" min="1" step="0.5" required></div>
+              <div class="col-4"><label class="form-label" for="ev-capacity">Seats</label><input class="form-control" type="number" id="ev-capacity" name="capacity" min="1" max="1000" required></div>
+              <div class="col-12"><label class="form-label" for="ev-description">Description</label><textarea class="form-control" id="ev-description" name="description" rows="3" maxlength="2000"></textarea></div>
+              <div class="col-12"><label class="form-label" for="ev-imageUrl">Image</label>
+                <input class="form-control" id="ev-imageUrl" name="imageUrl" list="event-images" maxlength="500" pattern="(/|https://).*" placeholder="/img/event-bazaar.jpg">
+                <datalist id="event-images"><option value="/img/event-bazaar.jpg"><option value="/img/event-camel.jpg"><option value="/img/event-dairy.jpg"><option value="/img/event-flowers.jpg"><option value="/img/event-horseback.jpg"><option value="/img/event-lazgi.jpg"><option value="/img/event-mahalla.jpg"><option value="/img/event-music.jpg"><option value="/img/event-somsa.jpg"><option value="/img/event-vineyard.jpg"><option value="/img/event-yurt.jpg"><option value="/img/g/bukhara-1.jpg"><option value="/img/g/bukhara-2.jpg"><option value="/img/g/bukhara-3.jpg"><option value="/img/g/ceramics-1.jpg"><option value="/img/g/ceramics-2.jpg"><option value="/img/g/ceramics-3.jpg"><option value="/img/g/ceramics-4.jpg"><option value="/img/g/cuisine-1.jpg"><option value="/img/g/cuisine-2.jpg"><option value="/img/g/cuisine-3.jpg"><option value="/img/g/cuisine-4.jpg"><option value="/img/g/cuisine-5.jpg"><option value="/img/g/cuisine-6.jpg"><option value="/img/g/feast-1.jpg"><option value="/img/g/ikat-1.jpg"><option value="/img/g/ikat-2.jpg"><option value="/img/g/ikat-3.jpg"><option value="/img/g/ikat-4.jpg"><option value="/img/g/ikat-5.jpg"><option value="/img/g/khiva-1.jpg"><option value="/img/g/non-1.jpg"><option value="/img/g/non-2.jpg"><option value="/img/g/non-3.jpg"><option value="/img/g/non-4.jpg"><option value="/img/g/samarkand-1.jpg"><option value="/img/g/samarkand-2.jpg"><option value="/img/g/samarkand-3.jpg"><option value="/img/g/sumalak-1.jpg"><option value="/img/g/sumalak-2.jpg"><option value="/img/g/sumalak-3.jpg"><option value="/img/g/sumalak-4.jpg"><option value="/img/g/sumalak-5.jpg"><option value="/img/g/sumalak-6.jpg"></datalist></div>
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ev-isPublished" name="isPublished" checked>
+                <label class="form-check-label" for="ev-isPublished">Published</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save event</button></div>
+        </form>
+      </div></div>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="/js/api.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/agency.js"></script>
+  <script src="/js/agency-events.js"></script>
   <script src="/js/motion.js"></script>
 </body>
 </html>

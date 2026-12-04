@@ -363,3 +363,11 @@ body.home .site-footer { margin-top: 0; }
 .rating-input label:hover, .rating-input label:hover ~ label, .rating-input input:checked ~ label { color: #E39B1F; }
 .rating-input input:focus-visible + label { outline: 3px solid var(--saffron); border-radius: 6px; }
 @media (max-width: 575px) { .row-card { flex-wrap: wrap; } .row-card .actions { width: 100%; justify-content: flex-start; } }
+
+/* ---------- events and market ---------- */
+.date-badge { position: absolute; left: 12px; top: 12px; background: var(--card); color: var(--tx); border-radius: 14px; padding: .3rem .6rem; text-align: center; line-height: 1.05; font-size: .75rem; text-transform: uppercase; box-shadow: var(--sh); }
+.date-badge b { display: block; font: 700 1.35rem 'Playfair Display', serif; }
+button.item-card { cursor: pointer; font: inherit; }
+button.item-card:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+.cart-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
+.map-chips.justify-content-start { justify-content: flex-start; }

@@ -1,8 +1,1 @@
-require('dotenv').config();
-const app = require('./app');
-
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Silk Road Hub running on port ${PORT}`);
-});
+// TODO (Step 1): load dotenv, import app from ./app, listen on process.env.PORT.
