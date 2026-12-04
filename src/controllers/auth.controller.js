@@ -94,8 +94,9 @@ function logout(req, res) {
   res.json({ message: 'Logged out' });
 }
 
-// GET /api/auth/me
+// GET /api/auth/me  (returns { user: null } for guests)
 async function me(req, res) {
+  if (!req.user) return res.json({ user: null });
   const { rows } = await db.query(
     `SELECT u.id, u.full_name, u.email, u.role,
             a.status AS agency_status, s.status AS seller_status,
@@ -107,7 +108,8 @@ async function me(req, res) {
     [req.user.id]
   );
   if (!rows[0]) {
-    return res.status(401).json({ error: 'Account no longer exists' });
+    res.clearCookie('token');
+    return res.json({ user: null }); // account was deleted: treat as logged out
   }
   const row = rows[0];
   res.json({

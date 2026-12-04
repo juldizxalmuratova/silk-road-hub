@@ -1,1 +1,63 @@
-<!-- TODO (Step 5): index page. Bootstrap 5 + css/theme.css. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silk Road Hub | Tours, local stays, events and crafts</title>
+  <meta name="description" content="Book tours, stay with local hosts, join events and buy crafts along the Silk Road.">
+  <link rel="icon" href="/img/app/icon-192.png">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="container py-4">
+
+    <section class="hero mb-4">
+      <video autoplay muted loop playsinline preload="auto" poster="/img/hero-travel.jpg" aria-hidden="true">
+        <source src="/img/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-text">
+        <span class="tag gold mb-3">Uzbekistan and Central Asia</span>
+        <h1>Travel the Silk Road with the people who live on it</h1>
+        <p>Tours by local agencies, free and low-cost stays with host families, festivals and workshops, and crafts straight from the makers.</p>
+        <form id="hero-search" class="cta d-flex gap-2 mt-4 flex-wrap" role="search">
+          <label class="visually-hidden" for="hero-q">Search tours</label>
+          <input id="hero-q" name="q" class="form-control form-control-lg flex-grow-1" placeholder="Try Samarkand, Turkey or Bali" maxlength="100">
+          <button class="btn btn-gold btn-lg" type="submit">Find tours</button>
+        </form>
+      </div>
+      <span class="hero-scroll" aria-hidden="true">Scroll to explore</span>
+    </section>
+
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><a class="feature" href="/tours.html"><span class="icon">🧭</span><span><strong><span id="stat-tours" data-count>30</span> tours</strong><small>By licensed local agencies</small></span></a></div>
+      <div class="col-6 col-lg-3"><a class="feature" href="/stays.html"><span class="icon">🏡</span><span><strong><span id="stat-stays" data-count>30</span> host stays</strong><small>Yurts, courtyards, family rooms</small></span></a></div>
+      <div class="col-6 col-lg-3"><a class="feature" href="/events.html"><span class="icon">🎉</span><span><strong>Events</strong><small>Plov, pottery, Navruz, music</small></span></a></div>
+      <div class="col-6 col-lg-3"><a class="feature" href="/market.html"><span class="icon">🧵</span><span><strong>Craft market</strong><small>Suzani, ceramics, silk</small></span></a></div>
+    </div>
+
+    <div class="section-head"><div><h2>Tours across Uzbekistan</h2><p>Samarkand, Bukhara, Khiva and the mountains.</p></div>
+      <a class="btn btn-outline-primary" href="/tours.html">All tours</a></div>
+    <div class="row g-4" id="featured-tours"><div class="col-12"><div class="skeleton"></div></div></div>
+
+    <div class="section-head"><div><h2>See it before you go</h2><p>Short clips from the road. Hover or scroll to play.</p></div></div>
+    <div class="reels" id="reels"></div>
+
+    <div class="section-head"><div><h2>Stay with local hosts</h2><p>Many hosts welcome travellers for free in exchange for good company.</p></div>
+      <a class="btn btn-outline-primary" href="/stays.html">All stays</a></div>
+    <div class="row g-4" id="featured-stays"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/motion.js"></script>
+</body>
+</html>

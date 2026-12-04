@@ -1,1 +1,63 @@
-<!-- TODO (Step 5): tours page. Bootstrap 5 + css/theme.css. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tours | Silk Road Hub</title>
+  <meta name="description" content="Search and filter tours by season, climate, price and length.">
+  <link rel="icon" href="/img/app/icon-192.png">
+  <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="container py-4">
+
+    <section class="banner mb-4">
+      <video autoplay muted loop playsinline poster="/media/samarkand-2.jpg" aria-hidden="true">
+        <source src="/media/samarkand-2.mp4" type="video/mp4">
+      </video>
+      <div class="banner-text"><h1>Find your tour</h1><p class="mb-0">Filter by season, climate, budget and trip length.</p></div>
+    </section>
+    <form id="filters" class="panel mb-4" role="search" aria-label="Filter tours">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4"><label class="form-label" for="q">Search</label>
+          <input class="form-control" id="q" name="q" placeholder="Destination or tour name" maxlength="100"></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="season">Season</label>
+          <select class="form-select" id="season" name="season"><option value="">Any</option>
+            <option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="climate">Climate</label>
+          <select class="form-select" id="climate" name="climate"><option value="">Any</option>
+            <option value="warm">Warm</option><option value="moderate">Moderate</option><option value="cold">Cold</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="family">Travelling as</label>
+          <select class="form-select" id="family" name="family"><option value="">Anyone</option>
+            <option value="family">Family with kids</option><option value="adults">Adults only</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="sort">Sort by</label>
+          <select class="form-select" id="sort" name="sort"><option value="newest">Newest</option>
+            <option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="days">Shortest first</option></select></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="maxPrice">Max price (USD)</label>
+          <input class="form-control" type="number" min="0" step="10" id="maxPrice" name="maxPrice"></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="maxDays">Max days</label>
+          <input class="form-control" type="number" min="1" max="90" id="maxDays" name="maxDays"></div>
+        <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+          <a class="btn btn-outline-primary" href="/tours.html">Clear</a>
+          <button class="btn btn-primary" type="submit">Apply filters</button></div>
+      </div>
+    </form>
+    <p class="text-muted-2" id="count" aria-live="polite"></p>
+    <div class="row g-4" id="results"></div>
+    <nav class="mt-4" id="pager" aria-label="Tour pages"></nav>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/tours.js"></script>
+  <script src="/js/motion.js"></script>
+</body>
+</html>

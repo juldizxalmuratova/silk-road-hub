@@ -1,7 +1,7 @@
 const express = require('express');
 const { body } = require('express-validator');
 const validate = require('../middleware/validate');
-const requireAuth = require('../middleware/auth');
+const optionalAuth = require('../middleware/optionalAuth');
 const { authLimiter } = require('../middleware/rateLimit');
 const auth = require('../controllers/auth.controller');
 
@@ -30,6 +30,7 @@ const loginRules = [
 router.post('/register', authLimiter, registerRules, validate, auth.register);
 router.post('/login', authLimiter, loginRules, validate, auth.login);
 router.post('/logout', auth.logout);
-router.get('/me', requireAuth, auth.me);
+// Guests get 200 { user: null } instead of 401, so public pages do not log errors
+router.get('/me', optionalAuth, auth.me);
 
 module.exports = router;
