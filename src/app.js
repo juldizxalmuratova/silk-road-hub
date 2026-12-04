@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 const db = require('./db/pool');
 const authRoutes = require('./routes/auth.routes');
+const tourRoutes = require('./routes/tours.routes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -53,6 +54,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/tours', tourRoutes);
 
 // Unknown API routes -> JSON 404 (instead of an HTML page)
 app.use('/api', (req, res) => {
