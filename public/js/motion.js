@@ -1,10 +1,8 @@
-// Motion layer: scroll reveals, hero video, parallax and counters.
+// Motion layer: scroll reveals, photo slideshows, background videos, parallax and counters.
 // Everything is skipped when the visitor asks the OS for reduced motion (accessibility).
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 // ---------- 1. Reveal elements as they scroll into view ----------
-const REVEAL_SELECTOR = '.item-card, .feature, .section-head, .panel, .fact, .reel, .banner, .detail-img';
+const REVEAL_SELECTOR = '.item-card, .feature, .section-head, .panel, .fact, .reel, .banner, .detail-img, .exp, .steps li, .partner';
 const revealObserver = 'IntersectionObserver' in window && !reduceMotion
   ? new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -16,62 +14,86 @@ const revealObserver = 'IntersectionObserver' in window && !reduceMotion
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
   : null;
 
-function prepareReveals(root = document) {
+function prepareReveals() {
   if (!revealObserver) return;
-  root.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
+  document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
     if (el.classList.contains('reveal')) return;
     el.classList.add('reveal');
-    // Cards in the same row appear one after another (staggered)
-    const siblings = el.parentElement && el.parentElement.parentElement
-      ? [...el.parentElement.parentElement.children].indexOf(el.parentElement) : 0;
-    el.style.setProperty('--delay', `${Math.min(Math.max(siblings, 0), 5) * 70}ms`);
+    // Items in the same row appear one after another (staggered)
+    const box = el.parentElement.classList.contains('row') ? el : el.parentElement.closest('[class*="col-"]') || el;
+    const index = [...box.parentElement.children].indexOf(box);
+    el.style.setProperty('--delay', `${Math.min(Math.max(index, 0), 5) * 70}ms`);
     revealObserver.observe(el);
   });
 }
 
-// Cards are added later by fetch(), so watch the page for new elements
-if (revealObserver) {
-  prepareReveals();
-  new MutationObserver(() => prepareReveals()).observe(document.getElementById('main'), { childList: true, subtree: true });
-}
-
-// ---------- 2. Background travel video in the hero ----------
-const heroVideo = document.querySelector('.hero video');
-if (heroVideo) {
-  if (reduceMotion) {
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.pause();
-  } else {
-    // Skip the 4-second title card at the start of the clip, then loop the travel footage
-    const START = 4;
-    const begin = () => { if (heroVideo.currentTime < START) heroVideo.currentTime = START; };
-    heroVideo.addEventListener('loadedmetadata', begin);
-    heroVideo.addEventListener('timeupdate', () => {
-      if (heroVideo.duration && heroVideo.currentTime > heroVideo.duration - 0.4) heroVideo.currentTime = START;
+// ---------- 2. Cross-fading photo slideshows (hero background, collage) ----------
+function buildSlides() {
+  document.querySelectorAll('.slides[data-photos]').forEach((box) => {
+    if (box.dataset.ready) return;
+    box.dataset.ready = '1';
+    box.dataset.photos.split(',').forEach((src, i) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.decoding = 'async';
+      if (i > 0) img.loading = 'lazy';
+      if (i === 0) img.classList.add('on');
+      box.appendChild(img);
     });
-    heroVideo.addEventListener('playing', () => heroVideo.classList.add('playing'));
-    heroVideo.play().catch(() => { /* autoplay blocked: the poster image stays */ });
-
-    // Pause the video when it is off screen (saves battery and data)
-    new IntersectionObserver(([e]) => (e.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause()))
-      .observe(heroVideo);
-
-    // Gentle parallax: the video moves slower than the page
-    const hero = heroVideo.closest('.hero');
-    window.addEventListener('scroll', () => {
-      const y = Math.min(window.scrollY, hero.offsetHeight);
-      heroVideo.style.transform = `translateY(${y * 0.25}px) scale(1.08)`;
-    }, { passive: true });
-  }
+  });
 }
 
-// ---------- 3. Banner videos (tours, stays pages) ----------
-document.querySelectorAll('.banner video').forEach((v) => {
-  if (reduceMotion) { v.pause(); return; }
-  v.play().catch(() => {});
-});
+let tick = 0;
+setInterval(() => {
+  if (reduceMotion || document.hidden) return;
+  tick += 1;
+  document.querySelectorAll('.slides[data-auto]').forEach((box, k) => {
+    if ((tick + k) % 3) return; // stagger: not every slideshow changes at the same moment
+    const r = box.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return; // only animate what is on screen
+    const imgs = box.querySelectorAll('img');
+    if (imgs.length < 2) return;
+    const cur = [...imgs].findIndex((img) => img.classList.contains('on'));
+    imgs[cur].classList.remove('on');
+    imgs[(cur + 1) % imgs.length].classList.add('on');
+  });
+}, 1600);
 
-// ---------- 4. Numbers count up when they appear ----------
+// ---------- 3. Videos: play only while visible ----------
+const videoObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && !reduceMotion) v.play().catch(() => {});
+      else v.pause();
+    }), { threshold: 0.35 })
+  : null;
+
+function watchVideos() {
+  document.querySelectorAll('.banner video, .l-dark > video, .hero video').forEach((v) => {
+    if (v.dataset.watched) return;
+    v.dataset.watched = '1';
+    const start = Number(v.dataset.start || 0);
+    if (start) {
+      // Skip the title card at the start of the clip, and loop from there
+      v.addEventListener('loadedmetadata', () => { if (v.currentTime < start) v.currentTime = start; });
+      v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - 0.4) v.currentTime = start; });
+    }
+    if (reduceMotion) { v.removeAttribute('autoplay'); v.pause(); }
+    if (videoObserver) videoObserver.observe(v);
+  });
+  // Reels: autoplay when scrolled into view on touch screens, on hover with a mouse
+  document.querySelectorAll('.reel video').forEach((v) => {
+    if (v.dataset.watched) return;
+    v.dataset.watched = '1';
+    const card = v.closest('.reel');
+    card.addEventListener('mouseenter', () => { if (!reduceMotion) v.play().catch(() => {}); });
+    card.addEventListener('mouseleave', () => v.pause());
+    if (window.matchMedia('(hover: none)').matches && videoObserver) videoObserver.observe(v);
+  });
+}
+
+// ---------- 4. Numbers count up ----------
 function countUp(el) {
   const target = Number(el.textContent);
   if (!target || reduceMotion) return;
@@ -87,7 +109,16 @@ document.querySelectorAll('[data-count]').forEach((el) => {
   new MutationObserver((_, obs) => { obs.disconnect(); countUp(el); }).observe(el, { childList: true });
 });
 
-// ---------- 5. Header shadow after scrolling ----------
+// ---------- 5. Parallax on the hero and header state on scroll ----------
+const heroBg = document.querySelector('.l-hero .slides, .hero video');
 window.addEventListener('scroll', () => {
   document.body.classList.toggle('scrolled', window.scrollY > 10);
+  if (heroBg && !reduceMotion && window.scrollY < window.innerHeight) {
+    heroBg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }
 }, { passive: true });
+
+// Run now, and again whenever the page adds content (cards loaded by fetch)
+function refresh() { buildSlides(); prepareReveals(); watchVideos(); }
+refresh();
+new MutationObserver(refresh).observe(document.getElementById('main'), { childList: true, subtree: true });

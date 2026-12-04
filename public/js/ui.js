@@ -1,5 +1,8 @@
 // Shared page furniture: header, footer, toasts, cards and the logged-in user.
 
+// True when the visitor asked the OS for less animation (used by every page script)
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
   <path d="M16 3a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z" fill="none" stroke="#2F7D5B" stroke-width="2"/>
   <path d="M6 27c6-8 14 2 20-6" fill="none" stroke="#F2B66D" stroke-width="2" stroke-linecap="round"/>

@@ -13,45 +13,89 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="/css/theme.css">
 </head>
-<body>
+<body class="home">
   <a class="visually-hidden-focusable" href="#main">Skip to content</a>
   <div id="site-header"></div>
-  <main id="main" class="container py-4">
+  <main id="main" class="">
 
-    <section class="hero mb-4">
-      <video autoplay muted loop playsinline preload="auto" poster="/img/hero-travel.jpg" aria-hidden="true">
-        <source src="/img/hero.mp4" type="video/mp4">
-      </video>
-      <div class="hero-text">
-        <span class="tag gold mb-3">Uzbekistan and Central Asia</span>
-        <h1>Travel the Silk Road with the people who live on it</h1>
-        <p>Tours by local agencies, free and low-cost stays with host families, festivals and workshops, and crafts straight from the makers.</p>
-        <form id="hero-search" class="cta d-flex gap-2 mt-4 flex-wrap" role="search">
-          <label class="visually-hidden" for="hero-q">Search tours</label>
-          <input id="hero-q" name="q" class="form-control form-control-lg flex-grow-1" placeholder="Try Samarkand, Turkey or Bali" maxlength="100">
-          <button class="btn btn-gold btn-lg" type="submit">Find tours</button>
-        </form>
+    <section class="l-hero">
+      <div class="slides" data-auto data-photos="/img/g/bukhara-2.jpg,/img/g/samarkand-1.jpg,/img/g/khiva-1.jpg,/img/g/bukhara-1.jpg"></div>
+      <div class="l-shade"></div>
+      <div class="l-in">
+        <div class="l-tx">
+          <h1>Travel beyond destinations.<br><span>Experience cultures.</span></h1>
+          <p>Book tours with local agencies, stay with host families, and cook, craft and shop with the people who keep Silk Road traditions alive.</p>
+          <div class="cta">
+            <a class="btn btn-gold" id="start-btn" href="/register.html">Start your journey</a>
+            <a class="btn btn-glass" href="#explore">See experiences</a>
+          </div>
+          <ul class="l-facts">
+            <li><b id="stat-tours" data-count>30</b><span>tour packages</span></li>
+            <li><b id="stat-events" data-count>21</b><span>local experiences</span></li>
+            <li><b id="stat-stays" data-count>30</b><span>host homes</span></li>
+          </ul>
+        </div>
+        <a class="arch" id="arch" href="/tours.html?q=Samarkand" aria-label="Watch: Shah-i-Zinda, Samarkand">
+          <img src="/media/samarkand-1.jpg" alt="">
+          <video muted playsinline loop preload="metadata" aria-hidden="true"></video>
+          <video muted playsinline loop preload="metadata" aria-hidden="true"></video>
+          <span class="label">Shah-i-Zinda, Samarkand</span>
+        </a>
       </div>
-      <span class="hero-scroll" aria-hidden="true">Scroll to explore</span>
     </section>
 
-    <div class="row g-3">
-      <div class="col-6 col-lg-3"><a class="feature" href="/tours.html"><span class="icon">🧭</span><span><strong><span id="stat-tours" data-count>30</span> tours</strong><small>By licensed local agencies</small></span></a></div>
-      <div class="col-6 col-lg-3"><a class="feature" href="/stays.html"><span class="icon">🏡</span><span><strong><span id="stat-stays" data-count>30</span> host stays</strong><small>Yurts, courtyards, family rooms</small></span></a></div>
-      <div class="col-6 col-lg-3"><a class="feature" href="/events.html"><span class="icon">🎉</span><span><strong>Events</strong><small>Plov, pottery, Navruz, music</small></span></a></div>
-      <div class="col-6 col-lg-3"><a class="feature" href="/market.html"><span class="icon">🧵</span><span><strong>Craft market</strong><small>Suzani, ceramics, silk</small></span></a></div>
-    </div>
+    <div class="marquee" aria-label="Photo highlights"><div class="track" id="marquee"></div></div>
 
-    <div class="section-head"><div><h2>Tours across Uzbekistan</h2><p>Samarkand, Bukhara, Khiva and the mountains.</p></div>
-      <a class="btn btn-outline-primary" href="/tours.html">All tours</a></div>
-    <div class="row g-4" id="featured-tours"><div class="col-12"><div class="skeleton"></div></div></div>
+    <section class="l-sec" id="explore">
+      <div class="section-head"><div><h2>Explore by experience</h2><p>Tap a photo to see matching tours, events or crafts.</p></div></div>
+      <div class="exps" id="collage"></div>
+    </section>
 
-    <div class="section-head"><div><h2>See it before you go</h2><p>Short clips from the road. Hover or scroll to play.</p></div></div>
-    <div class="reels" id="reels"></div>
+    <section class="l-sec">
+      <div class="section-head"><div><h2>Popular tours in Uzbekistan</h2><p>Samarkand, Bukhara, Khiva and the mountains, by local agencies.</p></div>
+        <a class="btn btn-outline-primary" href="/tours.html">All tours</a></div>
+      <div class="row g-4" id="featured-tours"><div class="col-12"><div class="skeleton"></div></div></div>
+    </section>
 
-    <div class="section-head"><div><h2>Stay with local hosts</h2><p>Many hosts welcome travellers for free in exchange for good company.</p></div>
-      <a class="btn btn-outline-primary" href="/stays.html">All stays</a></div>
-    <div class="row g-4" id="featured-stays"></div>
+    <section class="l-dark">
+      <video autoplay muted loop playsinline preload="none" poster="/img/hero-travel.jpg" aria-hidden="true" data-start="4">
+        <source src="/img/hero.mp4" type="video/mp4">
+      </video>
+      <div class="l-sec">
+        <div class="section-head"><div><h2>Moments in motion</h2><p>Short clips from the places and kitchens you can visit.</p></div></div>
+        <div class="reels" id="reels"></div>
+      </div>
+    </section>
+
+    <section class="l-sec">
+      <div class="section-head"><div><h2>Stay with local hosts</h2><p>Many hosts welcome travellers for free, in exchange for good company.</p></div>
+        <a class="btn btn-outline-primary" href="/stays.html">All stays</a></div>
+      <div class="row g-4" id="featured-stays"></div>
+    </section>
+
+    <section class="l-sec">
+      <div class="section-head"><div><h2>Your journey in three steps</h2></div></div>
+      <ol class="steps">
+        <li><div class="ph"><img src="/img/g/ceramics-2.jpg" alt="" loading="lazy"><b>1</b></div>
+          <h3>Find what you love</h3><p>Filter tours by season, climate and budget, or browse events and local crafts.</p></li>
+        <li><div class="ph"><img src="/img/g/feast-1.jpg" alt="" loading="lazy"><b>2</b></div>
+          <h3>Book real experiences</h3><p>Book a tour, join a cooking or craft event, or ask a host family for a stay.</p></li>
+        <li><div class="ph"><img src="/img/g/bukhara-1.jpg" alt="" loading="lazy"><b>3</b></div>
+          <h3>Pay and travel with confidence</h3><p>Pay securely, follow everything in your dashboard, and review your trip afterwards.</p></li>
+      </ol>
+    </section>
+
+    <section class="l-sec">
+      <div class="partners">
+        <article class="partner"><img src="/img/g/samarkand-2.jpg" alt="" loading="lazy">
+          <div><h3>For tour agencies</h3><p>Publish tours and events, see bookings and confirm trips in your own panel.</p>
+          <a class="btn btn-gold" href="/register.html?role=agency">Register your agency</a></div></article>
+        <article class="partner"><img src="/img/g/ikat-2.jpg" alt="" loading="lazy">
+          <div><h3>For artisans and sellers</h3><p>List ceramics, textiles and crafts, and follow every order in your shop panel.</p>
+          <a class="btn btn-gold" href="/register.html?role=seller">Open your shop</a></div></article>
+      </div>
+    </section>
+    <div class="ikat-band" aria-hidden="true"></div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

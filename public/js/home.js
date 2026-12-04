@@ -1,51 +1,109 @@
-// Home page: featured tours and stays are loaded from the REST API.
+// Home page: photo collage, marquee, arch video, reels, plus live data from the REST API.
 
-const REELS = [
-  ['samarkand-1', 'Samarkand at dusk'], ['bukhara-1', 'Old Bukhara'], ['cuisine-1', 'Plov by the kazan'],
-  ['ceramics-1', 'Rishtan ceramics'], ['non-1', 'Tandir bread'], ['sumalak-1', 'Sumalak for Navruz'],
+const G = (name) => `/img/g/${name}.jpg`;
+
+// Photo collections. Each one links to matching content on the site.
+const COLLECTIONS = [
+  { tag: 'Tour', title: 'Registan, Samarkand', photos: ['samarkand-1', 'samarkand-2', 'samarkand-3'], href: '/tours.html?q=Samarkand' },
+  { tag: 'Tour', title: 'Bukhara & Khiva', photos: ['bukhara-2', 'khiva-1', 'bukhara-1', 'bukhara-3'], href: '/tours.html?q=Bukhara' },
+  { tag: 'Event', title: 'Uzbek cuisine', photos: ['cuisine-1', 'cuisine-2', 'cuisine-3', 'cuisine-4', 'cuisine-5', 'cuisine-6', 'feast-1'], href: '/events.html?category=Food' },
+  { tag: 'Event', title: 'Sumalak cooking', photos: ['sumalak-1', 'sumalak-2', 'sumalak-3', 'sumalak-4', 'sumalak-5', 'sumalak-6'], href: '/events.html?q=Sumalak' },
+  { tag: 'Event', title: 'Tandoor non bread', photos: ['non-1', 'non-2', 'non-3', 'non-4'], href: '/events.html?q=bread' },
+  { tag: 'Market', title: 'Ceramics', photos: ['ceramics-1', 'ceramics-2', 'ceramics-3', 'ceramics-4'], href: '/market.html?category=Ceramics' },
+  { tag: 'Market', title: 'Ikat textiles', photos: ['ikat-1', 'ikat-2', 'ikat-3', 'ikat-4', 'ikat-5'], href: '/market.html?category=Textiles' },
 ];
 
+// Short portrait clips (also used in the arch frame in the hero)
+const CLIPS = [
+  { file: 'samarkand-1', tag: 'Tour', title: 'Shah-i-Zinda, Samarkand', href: '/tours.html?q=Samarkand' },
+  { file: 'bukhara-1', tag: 'Tour', title: 'Minaret details, Bukhara', href: '/tours.html?q=Bukhara' },
+  { file: 'non-1', tag: 'Event', title: 'Non in the tandoor', href: '/events.html?q=bread' },
+  { file: 'cuisine-1', tag: 'Event', title: 'Plov in the kazan', href: '/events.html?category=Food' },
+  { file: 'sumalak-1', tag: 'Event', title: 'Stirring sumalak', href: '/events.html?q=Sumalak' },
+  { file: 'ceramics-1', tag: 'Market', title: 'Painting a plate', href: '/market.html?category=Ceramics' },
+  { file: 'samarkand-2', tag: 'Tour', title: 'Scenes of Samarkand', href: '/tours.html?q=Samarkand' },
+  { file: 'non-2', tag: 'Event', title: 'Flatbread in the tandoor', href: '/events.html?q=bread' },
+  { file: 'bukhara-2', tag: 'Tour', title: 'Kalon Minaret', href: '/tours.html?q=Bukhara' },
+  { file: 'cuisine-2', tag: 'Event', title: 'Cooking plov step by step', href: '/events.html?category=Food' },
+];
+
+function renderCollage() {
+  document.getElementById('collage').innerHTML = COLLECTIONS.map((c, i) => `
+    <a class="exp exp-${i}" href="${c.href}" aria-label="${esc(c.title)}">
+      <div class="slides" data-auto data-photos="${c.photos.map(G).join(',')}"></div>
+      <span class="exp-tx"><em>${c.tag}</em><strong>${esc(c.title)}</strong><small>${c.photos.length} photos</small></span>
+    </a>`).join('');
+}
+
+function renderMarquee() {
+  const items = ['cuisine-1', 'ikat-3', 'non-1', 'ceramics-1', 'sumalak-1', 'bukhara-3', 'cuisine-2', 'ikat-1',
+    'samarkand-2', 'ceramics-2', 'non-3', 'cuisine-5'];
+  const linkFor = (p) => (COLLECTIONS.find((c) => c.photos.includes(p)) || COLLECTIONS[0]).href;
+  // The list is doubled so the strip can loop seamlessly (it slides by exactly half its width)
+  document.getElementById('marquee').innerHTML = [...items, ...items].map((p, i) =>
+    `<a href="${linkFor(p)}"${i >= items.length ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${G(p)}" alt="" loading="lazy"></a>`).join('');
+}
+
 function renderReels() {
-  document.getElementById('reels').innerHTML = REELS.map(([file, caption]) => `
-    <div class="reel">
-      <video src="/media/${file}.mp4" poster="/media/${file}.jpg" muted loop playsinline preload="none"
-             aria-label="${esc(caption)} video"></video>
-      <div class="caption">${esc(caption)}</div>
-    </div>`).join('');
-
-  // Videos play only while hovered or in view, to save data and battery
-  document.querySelectorAll('.reel video').forEach((v) => {
-    v.parentElement.addEventListener('mouseenter', () => v.play().catch(() => {}));
-    v.parentElement.addEventListener('mouseleave', () => v.pause());
-  });
-  if ('IntersectionObserver' in window && window.matchMedia('(hover: none)').matches) {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.6 });
-    document.querySelectorAll('.reel video').forEach((v) => io.observe(v));
-  }
+  document.getElementById('reels').innerHTML = CLIPS.map((c) => `
+    <a class="reel" href="${c.href}" aria-label="${esc(c.title)}">
+      <video src="/media/${c.file}.mp4" poster="/media/${c.file}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <span class="caption"><em>${c.tag}</em><br>${esc(c.title)}</span>
+    </a>`).join('');
 }
 
-async function loadFeatured() {
-  try {
-    const [tours, stays, allTours] = await Promise.all([
-      api('/tours?country=Uzbekistan&limit=6'),
-      api('/stays?limit=6'),
-      api('/tours?limit=1'), // only needed for the total count
-    ]);
-    document.getElementById('featured-tours').innerHTML = tours.tours.map(tourCard).join('');
+// Arch frame in the hero: cross-fades between clips every 9 seconds
+function startArch() {
+  const arch = document.getElementById('arch');
+  if (!arch || reduceMotion || window.matchMedia('(max-width: 767px)').matches) return;
+  const videos = arch.querySelectorAll('video');
+  const label = arch.querySelector('.label');
+  const heroClips = CLIPS.slice(0, 6);
+  let n = 0;
+  let active = 0;
+  const show = () => {
+    const clip = heroClips[n % heroClips.length];
+    const v = videos[active];
+    v.src = `/media/${clip.file}.mp4`;
+    v.onplaying = () => {
+      v.classList.add('on');
+      videos[1 - active].classList.remove('on');
+      const old = videos[1 - active];
+      setTimeout(() => old.pause(), 1300); // stop the hidden clip after the cross-fade
+      label.textContent = clip.title;
+      arch.href = clip.href;
+      arch.setAttribute('aria-label', `Watch: ${clip.title}`);
+    };
+    v.play().catch(() => {});
+    setTimeout(() => { n += 1; active = 1 - active; show(); }, 9000);
+  };
+  show();
+}
+
+async function loadData() {
+  const [tours, stays, allTours, events] = await Promise.all([
+    api('/tours?country=Uzbekistan&limit=6').catch(() => null),
+    api('/stays?limit=6').catch(() => null),
+    api('/tours?limit=1').catch(() => null),
+    api('/events?limit=1').catch(() => null),
+  ]);
+  if (tours) document.getElementById('featured-tours').innerHTML = tours.tours.map(tourCard).join('');
+  else document.getElementById('featured-tours').innerHTML = '<p class="empty">Could not load tours right now. Please refresh.</p>';
+  if (stays) {
     document.getElementById('featured-stays').innerHTML = stays.stays.map(stayCard).join('');
-    document.getElementById('stat-tours').textContent = allTours.total;
     document.getElementById('stat-stays').textContent = stays.total;
-  } catch (err) {
-    document.getElementById('featured-tours').innerHTML = '<p class="empty">Could not load tours right now. Please refresh.</p>';
   }
+  if (allTours) document.getElementById('stat-tours').textContent = allTours.total;
+  if (events) document.getElementById('stat-events').textContent = events.total;
 }
 
-// Search box sends the visitor to the tours page with the query
-document.getElementById('hero-search').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const q = new FormData(e.target).get('q').trim();
-  window.location.href = `/tours.html${q ? `?q=${encodeURIComponent(q)}` : ''}`;
+// "Start your journey" goes to the tours page for visitors who are already logged in
+currentUser.then((user) => {
+  if (user) document.getElementById('start-btn').href = '/tours.html';
 });
 
+renderCollage();
+renderMarquee();
 renderReels();
-loadFeatured();
+startArch();
+loadData();
