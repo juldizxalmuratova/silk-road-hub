@@ -1,4 +1,8 @@
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// Return DATE columns as plain 'YYYY-MM-DD' text, not JS Date objects
+// (a JS Date would shift the day depending on the server's time zone).
+types.setTypeParser(1082, (value) => value);
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL, // SSL comes from sslmode=verify-full in the URL

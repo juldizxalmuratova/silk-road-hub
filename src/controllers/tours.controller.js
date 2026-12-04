@@ -1,3 +1,4 @@
+const { matchedData } = require('express-validator');
 const db = require('../db/pool');
 
 const SORTS = {               // whitelist: user input never goes into ORDER BY directly
@@ -49,9 +50,12 @@ async function findMyAgency(userId) {
 
 // GET /api/tours  (public: only published tours of approved agencies)
 async function listTours(req, res) {
-  const { q, country, season, climate, family, minPrice, maxPrice, maxDays } = req.query;
-  const page = req.query.page || 1;
-  const limit = req.query.limit || 12;
+  // Express 5 makes req.query read-only, so the validated + converted values
+  // (numbers, booleans) are read with matchedData() instead.
+  const filters = matchedData(req, { locations: ['query'] });
+  const { q, country, season, climate, family, minPrice, maxPrice, maxDays } = filters;
+  const page = filters.page || 1;
+  const limit = filters.limit || 12;
 
   const where = ["t.is_published = true", "a.status = 'approved'"];
   const params = [];
@@ -67,7 +71,7 @@ async function listTours(req, res) {
   if (maxDays) add('t.days <= ?', maxDays);
 
   const whereSql = `WHERE ${where.join(' AND ')}`;
-  const orderSql = SORTS[req.query.sort] || SORTS.newest;
+  const orderSql = SORTS[filters.sort] || SORTS.newest;
 
   const countResult = await db.query(
     `SELECT COUNT(*)::int AS total FROM tours t JOIN agencies a ON a.id = t.agency_id ${whereSql}`,
