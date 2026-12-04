@@ -106,6 +106,8 @@ npx jest --verbose
 ```
 The tests create users, bookings and payments, so they run against `TEST_DATABASE_URL`. If that variable is missing, or points at the same database as `DATABASE_URL`, `tests/setup.js` stops before any test runs.
 
+![30 API tests passing](docs/screenshots/30-tests-passed.jpg)
+
 ## Deployment (Render + Neon)
 
 1. Create a Neon project in the Frankfurt region and run the schema and seed.
