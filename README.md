@@ -38,9 +38,12 @@ The seed data also contains one **pending agency** (Khiva Heritage Tours) and on
 
 | Card number | Result |
 |---|---|
-| `4242 4242 4242 4242` | Payment succeeds |
+| `4242 4242 4242 4242` (Visa) | Payment succeeds |
+| `9860 1234 5678 9015` (Humo) | Payment succeeds |
+| `8600 4912 3456 7897` (UzCard) | Payment succeeds |
 | `4000 0000 0000 0002` | Declined by the "bank" (HTTP 402) |
 | Any number that fails the Luhn check | Rejected as invalid (HTTP 400) |
+| Repeated or sequential digits (`4444…`, `1234 5678…`) or an unknown card type | Rejected (HTTP 400) |
 
 Use any future expiry date (e.g. `12/30`), any 3-digit CVC and any name.
 
@@ -51,7 +54,7 @@ Use any future expiry date (e.g. `12/30`), any 3-digit CVC and any name.
 - **Database:** PostgreSQL on Neon (15 tables, constraints, transactions, row locks)
 - **Auth:** bcrypt (12 rounds), JWT in an httpOnly, SameSite=Strict cookie
 - **Security:** helmet (Content-Security-Policy), CORS whitelist, express-validator, rate-limited login, parameterised SQL
-- **Testing:** Jest + Supertest (30 API tests)
+- **Testing:** Jest + Supertest (43 API tests)
 - **Hosting:** Render (web service) + Neon (database), GitHub for version control
 
 ## Installation guide
@@ -106,7 +109,7 @@ npx jest --verbose
 ```
 The tests create users, bookings and payments, so they run against `TEST_DATABASE_URL`. If that variable is missing, or points at the same database as `DATABASE_URL`, `tests/setup.js` stops before any test runs.
 
-![30 API tests passing](docs/screenshots/30-tests-passed.jpg)
+![43 API tests passing](docs/screenshots/30-tests-passed.jpg)
 
 ## Deployment (Render + Neon)
 
