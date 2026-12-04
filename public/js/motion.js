@@ -56,7 +56,9 @@ setInterval(() => {
     if (imgs.length < 2) return;
     const cur = [...imgs].findIndex((img) => img.classList.contains('on'));
     imgs[cur].classList.remove('on');
-    imgs[(cur + 1) % imgs.length].classList.add('on');
+    const next = (cur + 1) % imgs.length;
+    imgs[next].classList.add('on');
+    box.dispatchEvent(new CustomEvent('slidechange', { detail: next })); // e.g. the hero caption listens
   });
 }, 1600);
 

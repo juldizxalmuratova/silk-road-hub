@@ -40,11 +40,13 @@
         <div class="col-6 col-md-2"><label class="form-label" for="sort">Sort by</label>
           <select class="form-select" id="sort" name="sort"><option value="newest">Newest</option>
             <option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="days">Shortest first</option></select></div>
+        <div class="col-md-3"><label class="form-label" for="country">Country</label>
+          <select class="form-select" id="country" name="country"><option value="">All countries</option></select></div>
         <div class="col-6 col-md-3"><label class="form-label" for="maxPrice">Max price (USD)</label>
           <input class="form-control" type="number" min="0" step="10" id="maxPrice" name="maxPrice"></div>
         <div class="col-6 col-md-3"><label class="form-label" for="maxDays">Max days</label>
           <input class="form-control" type="number" min="1" max="90" id="maxDays" name="maxDays"></div>
-        <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+        <div class="col-md-3 d-flex gap-2 justify-content-md-end">
           <a class="btn btn-outline-primary" href="/tours.html">Clear</a>
           <button class="btn btn-primary" type="submit">Apply filters</button></div>
       </div>

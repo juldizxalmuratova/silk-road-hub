@@ -95,7 +95,20 @@ async function loadData() {
   }
   if (allTours) document.getElementById('stat-tours').textContent = allTours.total;
   if (events) document.getElementById('stat-events').textContent = events.total;
+  document.getElementById('stat-countries').textContent = 11; // countries on the Silk Road map
 }
+
+// Hero caption follows the background photo ("Cappadocia · Türkiye")
+const heroSlides = document.getElementById('hero-slides');
+const heroPlace = document.getElementById('hero-place');
+const captions = heroSlides.dataset.captions.split('|');
+heroSlides.addEventListener('slidechange', (e) => {
+  heroPlace.classList.add('fade');
+  setTimeout(() => {
+    heroPlace.textContent = `📍 ${captions[e.detail]}`;
+    heroPlace.classList.remove('fade');
+  }, 350);
+});
 
 // "Start your journey" goes to the tours page for visitors who are already logged in
 currentUser.then((user) => {

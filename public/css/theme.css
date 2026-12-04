@@ -291,3 +291,53 @@ body.home .site-footer { margin-top: 0; }
 
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .slides img.on { animation: none; } }
+
+/* =====================================================================
+   Silk Road map (js/silkroad-map.js) and the hero's journey details
+   ===================================================================== */
+.l-eyebrow { display: inline-flex; gap: .5rem; align-items: center; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #FFC464; margin-bottom: 1rem; animation: rise 1s var(--ease) both; }
+.l-eyebrow::before { content: ""; width: 34px; height: 2px; background: #FFC464; }
+.l-route { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; padding: 0; margin: 14px 0 0; font-size: .82rem; letter-spacing: .04em; animation: rise 1s .2s var(--ease) both; }
+.l-route li + li::before { content: "·"; margin: 0 .55rem; color: #FFC464; }
+.l-route a { color: #ffffffcc; text-decoration: none; }
+.l-route a:hover { color: #fff; text-decoration: underline; }
+.l-place { position: absolute; z-index: 2; top: 92px; right: clamp(20px, 4vw, 60px); background: #041a1080; border: 1px solid #ffffff40; color: #fff; border-radius: 99px; padding: .35rem .9rem; font-size: .85rem; backdrop-filter: blur(6px); transition: opacity .5s; }
+.l-place.fade { opacity: 0; }
+
+.map-sec { background: linear-gradient(180deg, #F3EBDB, var(--bg)); padding: 10px 0 30px; }
+.silk-map { position: relative; border-radius: 28px; background: #F7F0E1; border: 1px solid var(--line); box-shadow: var(--sh); overflow: visible; }
+.silk-map svg { display: block; width: 100%; height: auto; border-radius: 28px; }
+.silk-map .sea { fill: color-mix(in srgb, var(--lapis) 16%, transparent); stroke: color-mix(in srgb, var(--lapis) 35%, transparent); stroke-width: 1; }
+.silk-map .sea-label { fill: var(--lapis); font: italic 600 13px 'Playfair Display', serif; text-anchor: middle; opacity: .8; }
+.silk-map .sea-label.small { font-size: 10px; }
+.silk-map .mountains { fill: none; stroke: #A08B66; stroke-width: 1.4; stroke-linejoin: round; opacity: .55; }
+.silk-map .region { fill: #A08B66; font: 600 11px Inter, sans-serif; letter-spacing: .3em; text-anchor: middle; opacity: .55; }
+.silk-map .route-glow { fill: none; stroke: #F0A93C33; stroke-width: 9; stroke-linecap: round; }
+.silk-map .route { fill: none; stroke: var(--pom); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; }
+.silk-map .route.main { stroke: var(--green); stroke-width: 3; opacity: 1; }
+.silk-map.drawn .route { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s var(--ease) calc(var(--i, 0) * .35s); }
+.silk-map .city { cursor: pointer; outline: none; }
+.silk-map .city .dot { fill: var(--saffron); stroke: #fff; stroke-width: 2.5; transition: r .25s; }
+.silk-map .city .pulse { fill: var(--saffron); opacity: .5; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+.silk-map .city text { font: 600 11.5px Inter, sans-serif; fill: var(--tx); paint-order: stroke; stroke: #F7F0E1; stroke-width: 4px; stroke-linejoin: round; }
+.silk-map .city:hover .dot, .silk-map .city:focus-visible .dot, .silk-map .city.active .dot { fill: var(--pom); r: 8; }
+.silk-map .city.active text, .silk-map .city:focus-visible text { fill: var(--pom); }
+.silk-map .camel { filter: drop-shadow(0 2px 2px #0004); }
+
+.map-card { position: absolute; z-index: 5; width: 270px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--sh2); animation: pop .3s var(--ease); }
+.map-card img, .map-card .map-card-ph { width: 100%; height: 130px; object-fit: cover; display: block; }
+.map-card .map-card-ph { display: grid; place-items: center; font-size: 2.5rem; background: linear-gradient(135deg, #F3E1BE, #E9CFA0); }
+.map-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+.map-chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: .4rem .9rem; font-weight: 600; font-size: .9rem; color: var(--tx); box-shadow: var(--sh); transition: transform .25s var(--ease), background .25s; }
+.map-chip small { margin-left: .35rem; color: var(--mut); font-weight: 500; }
+.map-chip:hover { transform: translateY(-2px); }
+.map-chip[aria-pressed="true"] { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.map-chip[aria-pressed="true"] small { color: #ffffffb3; }
+@media (max-width: 767px) {
+  .silk-map .city text { font-size: 16px; }
+  .silk-map .sea-label, .silk-map .region { display: none; }
+  .map-card { position: static; width: auto; margin: 12px; }
+}
+@keyframes pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes pop { from { opacity: 0; scale: .95; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .silk-map .route { stroke-dashoffset: 0; } .silk-map .camel { display: none; } }

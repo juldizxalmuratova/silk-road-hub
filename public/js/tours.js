@@ -2,7 +2,7 @@
 
 const form = document.getElementById('filters');
 const grid = document.getElementById('results');
-const FIELDS = ['q', 'season', 'climate', 'family', 'maxPrice', 'maxDays', 'sort'];
+const FIELDS = ['q', 'country', 'season', 'climate', 'family', 'maxPrice', 'maxDays', 'sort'];
 
 function fillFormFromUrl() {
   const p = params();
@@ -47,5 +47,19 @@ form.addEventListener('submit', (e) => {
   window.location.search = p.toString();
 });
 
-fillFormFromUrl();
+// Country list comes from the API, so new countries appear automatically
+async function loadCountries() {
+  try {
+    const { destinations } = await api('/destinations');
+    const select = form.elements.country;
+    destinations.filter((d) => d.tours > 0).forEach((d) => {
+      const opt = document.createElement('option');
+      opt.value = d.country;
+      opt.textContent = `${d.country} (${d.tours})`;
+      select.appendChild(opt);
+    });
+  } catch (err) { /* the filter still works without the list */ }
+}
+
+loadCountries().then(fillFormFromUrl);
 load();

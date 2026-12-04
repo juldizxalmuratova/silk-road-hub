@@ -111,7 +111,7 @@ UNION ALL
 SELECT id, 'Margilan Silk Corner', 'Margilan', 'pending' FROM users WHERE email = 'margilan.silk.corner@shop.silkroadhub.test';
 
 -- ---------- tours + seasons ----------
-INSERT INTO tours (agency_id, title, country, days, price_usd, climate, family_policy, image_url, is_published) SELECT id, 'Istanbul & Cappadocia', 'Turkey', 7, 720, 'moderate', 'both', '/img/tour-01.jpg', true FROM agencies WHERE name = 'Madina Central Asia';
+INSERT INTO tours (agency_id, title, country, days, price_usd, climate, family_policy, image_url, is_published) SELECT id, 'Istanbul & Cappadocia', 'Türkiye', 7, 720, 'moderate', 'both', '/img/tour-01.jpg', true FROM agencies WHERE name = 'Madina Central Asia';
 INSERT INTO tours (agency_id, title, country, days, price_usd, climate, family_policy, image_url, is_published) SELECT id, 'Dubai City & Desert Safari', 'UAE', 5, 890, 'warm', 'both', '/img/tour-02.jpg', true FROM agencies WHERE name = 'Nora Tour';
 INSERT INTO tours (agency_id, title, country, days, price_usd, climate, family_policy, image_url, is_published) SELECT id, 'Maldives Island Escape', 'Maldives', 7, 1650, 'warm', 'family', '/img/tour-03.jpg', true FROM agencies WHERE name = 'Turchi.uz';
 INSERT INTO tours (agency_id, title, country, days, price_usd, climate, family_policy, image_url, is_published) SELECT id, 'Cairo & Red Sea', 'Egypt', 8, 680, 'warm', 'both', '/img/tour-04.jpg', true FROM agencies WHERE name = 'Zaamin Tour';

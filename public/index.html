@@ -19,17 +19,27 @@
   <main id="main" class="">
 
     <section class="l-hero">
-      <div class="slides" data-auto data-photos="/img/g/bukhara-2.jpg,/img/g/samarkand-1.jpg,/img/g/khiva-1.jpg,/img/g/bukhara-1.jpg"></div>
+      <div class="slides" id="hero-slides" data-auto
+           data-photos="/img/g/bukhara-2.jpg,/img/tour-12.jpg,/img/g/samarkand-1.jpg,/img/tour-18.jpg,/img/tour-08.jpg,/img/g/khiva-1.jpg,/img/tour-14.jpg,/img/tour-05.jpg,/img/tour-01.jpg"
+           data-captions="Kalon Minaret, Bukhara · Uzbekistan|The Great Wall · China|Registan, Samarkand · Uzbekistan|Charyn Canyon · Kazakhstan|Fann Mountains · Tajikistan|Itchan Kala, Khiva · Uzbekistan|Flame Towers, Baku · Azerbaijan|Old Tbilisi · Georgia|Cappadocia · Türkiye"></div>
       <div class="l-shade"></div>
+      <span class="l-place" id="hero-place" aria-live="polite">📍 Kalon Minaret, Bukhara · Uzbekistan</span>
       <div class="l-in">
         <div class="l-tx">
+          <span class="l-eyebrow">From Xi'an to Istanbul</span>
           <h1>Travel beyond destinations.<br><span>Experience cultures.</span></h1>
           <p>Book tours with local agencies, stay with host families, and cook, craft and shop with the people who keep Silk Road traditions alive.</p>
+          <ul class="l-route" aria-label="Silk Road countries">
+            <li><a href="#silk-road">China</a></li><li><a href="#silk-road">Kazakhstan</a></li><li><a href="#silk-road">Kyrgyzstan</a></li>
+            <li><a href="#silk-road">Tajikistan</a></li><li><a href="#silk-road">Uzbekistan</a></li><li><a href="#silk-road">Turkmenistan</a></li>
+            <li><a href="#silk-road">Azerbaijan</a></li><li><a href="#silk-road">Georgia</a></li><li><a href="#silk-road">Türkiye</a></li>
+          </ul>
           <div class="cta">
             <a class="btn btn-gold" id="start-btn" href="/register.html">Start your journey</a>
             <a class="btn btn-glass" href="#explore">See experiences</a>
           </div>
           <ul class="l-facts">
+            <li><b id="stat-countries" data-count>11</b><span>Silk Road countries</span></li>
             <li><b id="stat-tours" data-count>30</b><span>tour packages</span></li>
             <li><b id="stat-events" data-count>21</b><span>local experiences</span></li>
             <li><b id="stat-stays" data-count>30</b><span>host homes</span></li>
@@ -45,6 +55,15 @@
     </section>
 
     <div class="marquee" aria-label="Photo highlights"><div class="track" id="marquee"></div></div>
+
+    <section class="map-sec" id="silk-road">
+      <div class="l-sec">
+        <div class="section-head"><div><h2>The Silk Road, end to end</h2>
+          <p>Follow the caravan from China to Türkiye. Hover or tap a city to see what you can book there.</p></div></div>
+        <div class="silk-map" id="silk-map"><div class="map-card" id="map-card" hidden></div></div>
+        <div class="map-chips" id="map-chips" aria-label="Countries"></div>
+      </div>
+    </section>
 
     <section class="l-sec" id="explore">
       <div class="section-head"><div><h2>Explore by experience</h2><p>Tap a photo to see matching tours, events or crafts.</p></div></div>
@@ -102,6 +121,7 @@
   <script src="/js/api.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/home.js"></script>
+  <script src="/js/silkroad-map.js"></script>
   <script src="/js/motion.js"></script>
 </body>
 </html>
